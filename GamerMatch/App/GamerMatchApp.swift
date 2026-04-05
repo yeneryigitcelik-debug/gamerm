@@ -6,7 +6,7 @@ struct GamerMatchApp: App {
     @StateObject private var authViewModel = AuthViewModel()
     @StateObject private var networkMonitor = NetworkMonitor()
 
-    /// Karsilama ekraninin gosterilip gosterilmedigini takip eder
+    /// Ilk acilisin gosterilip gosterilmedigini takip eder.
     @AppStorage("hasSeenOnboarding") private var hasSeenOnboarding = false
 
     var body: some Scene {
@@ -17,8 +17,10 @@ struct GamerMatchApp: App {
                     if hasSeenOnboarding {
                         LoginView()
                     } else {
-                        OnboardingFlow {
-                            hasSeenOnboarding = true
+                        OnboardingCarouselView {
+                            withAnimation(Theme.Motion.standard) {
+                                hasSeenOnboarding = true
+                            }
                         }
                     }
                 case .onboarding:
