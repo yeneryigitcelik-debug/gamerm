@@ -8,16 +8,19 @@ struct MainTabView: View {
     @StateObject private var profileVM = ProfileViewModel()
     @StateObject private var socialVM = SocialViewModel()
 
+    /// Ilk giristen sonra rehberli turun gosterilip gosterilmedigini takip eder.
+    @AppStorage("hasSeenTutorial") private var hasSeenTutorial: Bool = false
+
     enum Tab: String, CaseIterable {
         case discover, matches, lfg, chat, profile
 
-        var title: String {
+        var title: LocalizedStringKey {
             switch self {
-            case .discover: "Kesfet"
-            case .matches: "Eslesme"
-            case .lfg: "Takim Bul"
-            case .chat: "Mesajlar"
-            case .profile: "Profil"
+            case .discover: "tab.discover"
+            case .matches: "tab.matches"
+            case .lfg: "tab.lfg"
+            case .chat: "tab.chat"
+            case .profile: "tab.profile"
             }
         }
 
@@ -33,65 +36,76 @@ struct MainTabView: View {
     }
 
     var body: some View {
-        TabView(selection: $selectedTab) {
-            // Kesfet sekmesi - currentUser gerektirir
-            if let user = authViewModel.currentUser {
-                DiscoverView(currentUser: user)
-                    .tag(Tab.discover)
-                    .tabItem {
-                        Label(Tab.discover.title, systemImage: Tab.discover.icon)
+        ZStack {
+            TabView(selection: $selectedTab) {
+                if let user = authViewModel.currentUser {
+                    DiscoverView(currentUser: user)
+                        .tag(Tab.discover)
+                        .tabItem {
+                            Label(Tab.discover.title, systemImage: Tab.discover.icon)
+                        }
+                } else {
+                    ProgressView()
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Color.gmDarkBg)
+                        .tag(Tab.discover)
+                        .tabItem {
+                            Label(Tab.discover.title, systemImage: Tab.discover.icon)
+                        }
+                }
+
+                NavigationStack {
+                    ChatListView()
+                        .environmentObject(chatVM)
+                }
+                .tag(Tab.matches)
+                .tabItem {
+                    Label(Tab.matches.title, systemImage: Tab.matches.icon)
+                }
+
+                NavigationStack {
+                    LFGBoardView(currentUserID: authViewModel.currentUser?.id ?? "")
+                        .environmentObject(socialVM)
+                }
+                .tag(Tab.lfg)
+                .tabItem {
+                    Label(Tab.lfg.title, systemImage: Tab.lfg.icon)
+                }
+
+                NavigationStack {
+                    ChatListView()
+                        .environmentObject(chatVM)
+                }
+                .tag(Tab.chat)
+                .tabItem {
+                    Label(Tab.chat.title, systemImage: Tab.chat.icon)
+                }
+
+                NavigationStack {
+                    MyProfileView()
+                        .environmentObject(profileVM)
+                }
+                .tag(Tab.profile)
+                .tabItem {
+                    Label(Tab.profile.title, systemImage: Tab.profile.icon)
+                }
+            }
+            .tint(.gmPurple)
+            .onAppear {
+                configureTabBarAppearance()
+            }
+
+            // Ilk giriste coach marks gosterimi
+            if !hasSeenTutorial {
+                TutorialHostView {
+                    withAnimation(Theme.Motion.standard) {
+                        hasSeenTutorial = true
                     }
-            } else {
-                // Kullanici henuz yuklenmediyse bekleme ekrani
-                ProgressView()
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.gmDarkBg)
-                    .tag(Tab.discover)
-                    .tabItem {
-                        Label(Tab.discover.title, systemImage: Tab.discover.icon)
-                    }
-            }
-
-            NavigationStack {
-                ChatListView()
-                    .environmentObject(chatVM)
-            }
-            .tag(Tab.matches)
-            .tabItem {
-                Label(Tab.matches.title, systemImage: Tab.matches.icon)
-            }
-
-            NavigationStack {
-                LFGBoardView(currentUserID: authViewModel.currentUser?.id ?? "")
-                    .environmentObject(socialVM)
-            }
-            .tag(Tab.lfg)
-            .tabItem {
-                Label(Tab.lfg.title, systemImage: Tab.lfg.icon)
-            }
-
-            NavigationStack {
-                ChatListView()
-                    .environmentObject(chatVM)
-            }
-            .tag(Tab.chat)
-            .tabItem {
-                Label(Tab.chat.title, systemImage: Tab.chat.icon)
-            }
-
-            NavigationStack {
-                MyProfileView()
-                    .environmentObject(profileVM)
-            }
-            .tag(Tab.profile)
-            .tabItem {
-                Label(Tab.profile.title, systemImage: Tab.profile.icon)
+                }
+                .transition(.opacity)
             }
         }
-        .tint(.gmPurple)
-        .onAppear {
-            configureTabBarAppearance()
-        }
+        .animation(Theme.Motion.standard, value: hasSeenTutorial)
     }
 
     private func configureTabBarAppearance() {

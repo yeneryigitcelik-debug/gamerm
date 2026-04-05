@@ -7,7 +7,8 @@ enum AppConstants {
     // MARK: - Uygulama bilgileri
     enum App {
         static let name = "GamerMatch"
-        static let tagline = "Find Your Player Two"
+        /// Kullaniciya gosterilen slogan (locale'a gore cevirilir).
+        static var tagline: String { String(localized: "app.tagline") }
         static let minAge = 18
         static let maxAge = 99
     }

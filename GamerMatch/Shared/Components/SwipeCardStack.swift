@@ -124,7 +124,7 @@ struct SwipeCardStack<Item: Identifiable, CardContent: View>: View {
                     .foregroundColor(.green)
                     .shadow(color: .green.opacity(0.8), radius: 12)
 
-                Text("LIKE")
+                Text("swipe.like")
                     .font(.title.weight(.black))
                     .foregroundColor(.green)
             }
@@ -143,7 +143,7 @@ struct SwipeCardStack<Item: Identifiable, CardContent: View>: View {
                     .foregroundColor(.red)
                     .shadow(color: .red.opacity(0.8), radius: 12)
 
-                Text("NOPE")
+                Text("swipe.nope")
                     .font(.title.weight(.black))
                     .foregroundColor(.red)
             }
@@ -162,7 +162,7 @@ struct SwipeCardStack<Item: Identifiable, CardContent: View>: View {
                     .foregroundColor(Color.gmCyan)
                     .shadow(color: Color.gmCyan.opacity(0.8), radius: 12)
 
-                Text("SUPER LIKE")
+                Text("swipe.superLike")
                     .font(.title.weight(.black))
                     .foregroundColor(Color.gmCyan)
             }

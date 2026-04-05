@@ -65,7 +65,7 @@ class ProfileViewModel: ObservableObject {
     /// Mevcut kullanicinin profilini yukler
     func loadProfile() async {
         guard let userID = currentUserID else {
-            errorMessage = "Oturum acilmamis."
+            errorMessage = String(localized: "profile.error.notSignedIn")
             showError = true
             return
         }

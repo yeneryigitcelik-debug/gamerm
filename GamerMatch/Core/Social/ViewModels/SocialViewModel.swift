@@ -113,7 +113,7 @@ class SocialViewModel: ObservableObject {
         rankRequirement: String?
     ) async {
         guard let currentUserID = FirebaseManager.shared.currentUserID else {
-            errorMessage = "Gonderi olusturmak icin giris yapin."
+            errorMessage = String(localized: "lfg.error.signInRequired")
             return
         }
 
@@ -244,7 +244,7 @@ class SocialViewModel: ObservableObject {
         startDate: Date
     ) async {
         guard let currentUserID = FirebaseManager.shared.currentUserID else {
-            errorMessage = "Etkinlik olusturmak icin giris yapin."
+            errorMessage = String(localized: "events.error.signInRequired")
             return
         }
 

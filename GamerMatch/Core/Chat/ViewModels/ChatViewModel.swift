@@ -40,7 +40,7 @@ class ChatViewModel: ObservableObject {
         do {
             matches = try await chatService.fetchMatches(for: userID)
         } catch {
-            errorMessage = "Eslesmeler yuklenemedi: \(error.localizedDescription)"
+            errorMessage = String(format: String(localized: "chat.error.loadMatches"), error.localizedDescription)
         }
 
         isLoading = false
@@ -89,7 +89,7 @@ class ChatViewModel: ObservableObject {
         } catch {
             // Basarisiz olursa mesaji kaldır
             messages.removeAll { $0.id == message.id }
-            errorMessage = "Mesaj gonderilemedi: \(error.localizedDescription)"
+            errorMessage = String(format: String(localized: "chat.error.sendMessage"), error.localizedDescription)
         }
     }
 
@@ -98,7 +98,7 @@ class ChatViewModel: ObservableObject {
         do {
             try await chatService.sendGameInvite(matchID: matchID, invite: invite)
         } catch {
-            errorMessage = "Oyun daveti gonderilemedi: \(error.localizedDescription)"
+            errorMessage = String(format: String(localized: "chat.error.sendInvite"), error.localizedDescription)
         }
     }
 

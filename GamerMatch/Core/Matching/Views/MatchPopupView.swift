@@ -77,7 +77,7 @@ struct MatchPopupView: View {
                 Button {
                     onDismiss()
                 } label: {
-                    Text("Sonra")
+                    Text("match.later")
                         .font(.subheadline.weight(.medium))
                         .foregroundColor(.gmTextTertiary)
                         .padding(.vertical, 8)
@@ -97,7 +97,7 @@ struct MatchPopupView: View {
 
     private var titleSection: some View {
         VStack(spacing: 8) {
-            Text("It's a Match!")
+            Text("match.title")
                 .font(.system(size: 36, weight: .heavy, design: .rounded))
                 .foregroundStyle(
                     LinearGradient(
@@ -252,7 +252,7 @@ struct MatchPopupView: View {
 
     private var commonGamesRow: some View {
         VStack(spacing: 8) {
-            Text("\(commonGames.count) ortak oyununuz var!")
+            Text(String(format: String(localized: "match.commonGamesCount"), commonGames.count))
                 .font(.subheadline.weight(.semibold))
                 .foregroundColor(.white)
 
@@ -284,7 +284,7 @@ struct MatchPopupView: View {
                 .foregroundColor(compatibilityColor)
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("\(Int(compatibilityScore))% Uyumlu")
+                Text(String(format: String(localized: "match.compatibilityPercent"), Int(compatibilityScore)))
                     .font(.subheadline.weight(.bold))
                     .foregroundColor(compatibilityColor)
 
@@ -326,7 +326,7 @@ struct MatchPopupView: View {
         VStack(spacing: 12) {
             // Mesaj gonder
             GlowButton(
-                title: "Mesaj Gonder",
+                title: String(localized: "match.sendMessage"),
                 icon: "paperplane.fill",
                 style: .primary,
                 size: .large
@@ -337,7 +337,7 @@ struct MatchPopupView: View {
 
             // Oyun daveti gonder
             GlowButton(
-                title: "Oyun Daveti Gonder",
+                title: String(localized: "match.sendGameInvite"),
                 icon: "gamecontroller.fill",
                 style: .secondary,
                 size: .medium
@@ -391,10 +391,10 @@ struct MatchPopupView: View {
 
     private var compatibilityLabel: String {
         switch compatibilityScore {
-        case 90...100: return "Mukemmel Eslesme"
-        case 70..<90: return "Harika Eslesme"
-        case 50..<70: return "Iyi Eslesme"
-        default: return "Eslesme"
+        case 90...100: return String(localized: "match.label.perfect")
+        case 70..<90: return String(localized: "match.label.great")
+        case 50..<70: return String(localized: "match.label.good")
+        default: return String(localized: "match.label.basic")
         }
     }
 

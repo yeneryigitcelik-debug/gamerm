@@ -86,7 +86,7 @@ struct ChatRoomView: View {
 
             // Isim ve durum bilgisi
             VStack(alignment: .leading, spacing: 1) {
-                Text(match.otherUserID(currentUserID: currentUserID) ?? "Oyuncu")
+                Text(match.otherUserID(currentUserID: currentUserID) ?? String(localized: "chat.list.player"))
                     .font(.subheadline.weight(.semibold))
                     .foregroundColor(.gmTextPrimary)
 
@@ -95,7 +95,7 @@ struct ChatRoomView: View {
                         .fill(Color.green)
                         .frame(width: 6, height: 6)
 
-                    Text("Su an oynuyor: \(match.commonGames.first?.name ?? "Bilinmiyor")")
+                    Text(String(format: String(localized: "chat.room.nowPlaying"), match.commonGames.first?.name ?? String(localized: "chat.room.unknownGame")))
                         .font(.caption2)
                         .foregroundColor(.gmGreen)
                 }
@@ -197,19 +197,19 @@ struct ChatRoomView: View {
             Button {
                 showGameInvite = true
             } label: {
-                Label("Oyun Daveti", systemImage: "gamecontroller.fill")
+                Label("chat.room.attach.gameInvite", systemImage: "gamecontroller.fill")
             }
 
             Button {
                 // GIF secici
             } label: {
-                Label("GIF", systemImage: "play.rectangle.fill")
+                Label("chat.room.attach.gif", systemImage: "play.rectangle.fill")
             }
 
             Button {
                 // Klip paylasimi
             } label: {
-                Label("Oyun Klibi", systemImage: "film.fill")
+                Label("chat.room.attach.clip", systemImage: "film.fill")
             }
         } label: {
             Image(systemName: "plus.circle.fill")
@@ -226,7 +226,7 @@ struct ChatRoomView: View {
 
     /// Mesaj metin alani
     private var textField: some View {
-        TextField("Mesaj yaz...", text: $viewModel.messageText, axis: .vertical)
+        TextField("chat.room.placeholder", text: $viewModel.messageText, axis: .vertical)
             .textFieldStyle(.plain)
             .font(.subheadline)
             .foregroundColor(.gmTextPrimary)

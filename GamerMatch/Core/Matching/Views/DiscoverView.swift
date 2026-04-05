@@ -239,7 +239,7 @@ struct DiscoverView: View {
                 .font(.caption2)
                 .foregroundColor(.gmPurple)
 
-            Text("Swipe hakkin: \(viewModel.remainingSwipes)")
+            Text(String(format: String(localized: "discover.swipesLeft"), viewModel.remainingSwipes))
                 .font(.caption.weight(.semibold))
                 .foregroundColor(.gmTextSecondary)
 
@@ -476,11 +476,11 @@ struct DiscoverView: View {
                 )
                 .symbolEffect(.pulse, options: .repeating)
 
-            Text("Yeni oyuncular yukleniyor...")
+            Text("discover.empty.loadingMore")
                 .font(.title3.weight(.semibold))
                 .foregroundColor(.white)
 
-            Text("Yakinindaki tum profilleri gordun.\nBirazdan yeni oyuncular gelecek!")
+            Text("discover.empty.checkBack")
                 .font(.subheadline)
                 .foregroundColor(.gmTextSecondary)
                 .multilineTextAlignment(.center)
@@ -493,7 +493,7 @@ struct DiscoverView: View {
             } label: {
                 HStack(spacing: 8) {
                     Image(systemName: "arrow.clockwise")
-                    Text("Yenile")
+                    Text("common.refresh")
                 }
                 .font(.subheadline.weight(.semibold))
                 .foregroundColor(.gmPurple)
@@ -515,7 +515,7 @@ struct DiscoverView: View {
                 .progressViewStyle(CircularProgressViewStyle(tint: .gmPurple))
                 .scaleEffect(1.5)
 
-            Text("Profiller yukleniyor...")
+            Text("discover.loading")
                 .font(.subheadline)
                 .foregroundColor(.gmTextSecondary)
         }

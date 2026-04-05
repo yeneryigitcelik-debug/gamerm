@@ -44,6 +44,8 @@ targets:
         INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait"
         INFOPLIST_KEY_CFBundleDisplayName: "GamerMatch"
         INFOPLIST_KEY_LSApplicationCategoryType: "public.app-category.social-networking"
+        INFOPLIST_KEY_CFBundleLocalizations: "en tr"
+        INFOPLIST_KEY_CFBundleDevelopmentRegion: "en"
         INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Yakinindaki oyunculari bulmak icin konumuna ihtiyacimiz var."
         INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "Profil fotograflarin icin foto galerine erisim gerekli."
         INFOPLIST_KEY_NSCameraUsageDescription: "Profil fotografi cekmek icin kameraya erisim gerekli."

@@ -23,7 +23,7 @@ struct NotificationsView: View {
                 notificationList
             }
         }
-        .navigationTitle("Bildirimler")
+        .navigationTitle("notifications.title")
         .navigationBarTitleDisplayMode(.large)
         .toolbarColorScheme(.dark, for: .navigationBar)
         .toolbar {
@@ -31,7 +31,7 @@ struct NotificationsView: View {
                 Button {
                     markAllAsRead()
                 } label: {
-                    Text("Tumunu Okundu Isaretle")
+                    Text("notifications.markAllRead")
                         .font(.caption.weight(.semibold))
                         .foregroundColor(.gmPurple)
                 }
@@ -48,14 +48,14 @@ struct NotificationsView: View {
                 // Bugun
                 let todayItems = notifications.filter { $0.isToday }
                 if !todayItems.isEmpty {
-                    sectionHeader(title: "Bugun")
+                    sectionHeader(title: "notifications.section.today")
                     ForEach(todayItems) { notification in
                         notificationRow(notification)
                             .swipeActions(edge: .trailing) {
                                 Button {
                                     markAsRead(notification)
                                 } label: {
-                                    Label("Okundu", systemImage: "checkmark.circle.fill")
+                                    Label("notifications.markRead", systemImage: "checkmark.circle.fill")
                                 }
                                 .tint(.gmPurple)
                             }
@@ -65,14 +65,14 @@ struct NotificationsView: View {
                 // Dun
                 let yesterdayItems = notifications.filter { $0.isYesterday }
                 if !yesterdayItems.isEmpty {
-                    sectionHeader(title: "Dun")
+                    sectionHeader(title: "notifications.section.yesterday")
                     ForEach(yesterdayItems) { notification in
                         notificationRow(notification)
                             .swipeActions(edge: .trailing) {
                                 Button {
                                     markAsRead(notification)
                                 } label: {
-                                    Label("Okundu", systemImage: "checkmark.circle.fill")
+                                    Label("notifications.markRead", systemImage: "checkmark.circle.fill")
                                 }
                                 .tint(.gmPurple)
                             }
@@ -82,14 +82,14 @@ struct NotificationsView: View {
                 // Bu Hafta
                 let thisWeekItems = notifications.filter { $0.isThisWeek }
                 if !thisWeekItems.isEmpty {
-                    sectionHeader(title: "Bu Hafta")
+                    sectionHeader(title: "notifications.section.thisWeek")
                     ForEach(thisWeekItems) { notification in
                         notificationRow(notification)
                             .swipeActions(edge: .trailing) {
                                 Button {
                                     markAsRead(notification)
                                 } label: {
-                                    Label("Okundu", systemImage: "checkmark.circle.fill")
+                                    Label("notifications.markRead", systemImage: "checkmark.circle.fill")
                                 }
                                 .tint(.gmPurple)
                             }
@@ -103,7 +103,7 @@ struct NotificationsView: View {
 
     // MARK: - Bolum basligi
 
-    private func sectionHeader(title: String) -> some View {
+    private func sectionHeader(title: LocalizedStringKey) -> some View {
         HStack {
             Text(title)
                 .font(.headline.weight(.bold))
@@ -181,11 +181,11 @@ struct NotificationsView: View {
                     )
                 )
 
-            Text("Bildirim yok")
+            Text("notifications.empty.title")
                 .font(.title3.weight(.bold))
                 .foregroundColor(.gmTextPrimary)
 
-            Text("Yeni bir eslesme veya mesaj geldiginde\nburada gorunecek.")
+            Text("notifications.empty.message")
                 .font(.subheadline)
                 .foregroundColor(.gmTextSecondary)
                 .multilineTextAlignment(.center)

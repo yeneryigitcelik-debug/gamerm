@@ -58,34 +58,34 @@ struct SettingsView: View {
                     .padding(.top, 8)
                 }
             }
-            .navigationTitle("Ayarlar")
+            .navigationTitle("settings.title")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarItems }
-            .alert("Cikis Yap", isPresented: $showSignOutAlert) {
-                Button("Cikis Yap", role: .destructive) {
+            .alert("common.logout", isPresented: $showSignOutAlert) {
+                Button("common.logout", role: .destructive) {
                     viewModel.signOut()
                     dismiss()
                 }
-                Button("Iptal", role: .cancel) {}
+                Button("common.cancel", role: .cancel) {}
             } message: {
-                Text("Hesabinizdan cikis yapmak istediginize emin misiniz?")
+                Text("settings.logout.confirm")
             }
-            .alert("Hesabi Sil", isPresented: $showDeleteAccountAlert) {
-                Button("Devam Et", role: .destructive) {
+            .alert("settings.deleteAccount", isPresented: $showDeleteAccountAlert) {
+                Button("common.continue", role: .destructive) {
                     showDeleteConfirmation = true
                 }
-                Button("Iptal", role: .cancel) {}
+                Button("common.cancel", role: .cancel) {}
             } message: {
-                Text("Hesabiniz ve tum verileriniz kalici olarak silinecek. Bu islem geri alinamaz.")
+                Text("settings.deleteAccount.confirm")
             }
-            .alert("Emin misiniz?", isPresented: $showDeleteConfirmation) {
-                Button("Hesabi Kalici Olarak Sil", role: .destructive) {
+            .alert("settings.deleteConfirm.title", isPresented: $showDeleteConfirmation) {
+                Button("settings.deleteConfirm.action", role: .destructive) {
                     Task { await viewModel.deleteAccount() }
                     dismiss()
                 }
-                Button("Iptal", role: .cancel) {}
+                Button("common.cancel", role: .cancel) {}
             } message: {
-                Text("Bu islem geri alinamaz. Tum verileriniz, eslesmeleriniz ve mesajlariniz silinecektir.")
+                Text("settings.deleteConfirm.message")
             }
             .onAppear { loadPreferences() }
         }
@@ -95,33 +95,33 @@ struct SettingsView: View {
 
     @ViewBuilder
     private var accountSection: some View {
-        settingsSection(title: "Hesap", icon: "person.circle.fill") {
+        settingsSection(title: String(localized: "settings.account"), icon: "person.circle.fill") {
             settingsRow(
                 icon: "envelope.fill",
-                title: "E-posta",
+                title: String(localized: "settings.email"),
                 subtitle: maskedEmail,
                 color: .gmPurple
             )
 
             settingsRow(
                 icon: "lock.fill",
-                title: "Sifre Degistir",
+                title: String(localized: "settings.changePassword"),
                 color: .gmPurple,
                 hasChevron: true
             )
 
             settingsRow(
                 icon: "phone.fill",
-                title: "Telefon Numarasi",
-                subtitle: "Eklenmedi",
+                title: String(localized: "settings.phoneNumber"),
+                subtitle: String(localized: "settings.notSet"),
                 color: .gmPurple,
                 hasChevron: true
             )
 
             settingsRow(
                 icon: "checkmark.seal.fill",
-                title: "Hesap Dogrulama",
-                subtitle: (viewModel.user?.isVerified ?? false) ? "Dogrulanmis" : "Dogrulanmamis",
+                title: String(localized: "settings.accountVerification"),
+                subtitle: (viewModel.user?.isVerified ?? false) ? String(localized: "settings.verified") : String(localized: "settings.unverified"),
                 color: (viewModel.user?.isVerified ?? false) ? .gmGreen : .gmOrange,
                 hasChevron: true
             )
@@ -132,12 +132,12 @@ struct SettingsView: View {
 
     @ViewBuilder
     private var matchPreferencesSection: some View {
-        settingsSection(title: "Eslesme Tercihleri", icon: "heart.circle.fill") {
+        settingsSection(title: String(localized: "settings.matchPrefs"), icon: "heart.circle.fill") {
 
             // Yas araligi
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Label("Yas Araligi", systemImage: "calendar")
+                    Label("settings.ageRange", systemImage: "calendar")
                         .font(.subheadline)
                         .foregroundColor(.gmTextPrimary)
                     Spacer()
@@ -148,7 +148,7 @@ struct SettingsView: View {
 
                 HStack(spacing: 16) {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Min: \(Int(ageRangeMin))")
+                        Text(String(format: String(localized: "settings.min"), Int(ageRangeMin)))
                             .font(.caption2)
                             .foregroundColor(.gmTextTertiary)
                         Slider(
@@ -160,7 +160,7 @@ struct SettingsView: View {
                     }
 
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("Max: \(Int(ageRangeMax))")
+                        Text(String(format: String(localized: "settings.max"), Int(ageRangeMax)))
                             .font(.caption2)
                             .foregroundColor(.gmTextTertiary)
                         Slider(
@@ -179,11 +179,11 @@ struct SettingsView: View {
             // Mesafe
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
-                    Label("Maksimum Mesafe", systemImage: "location.circle")
+                    Label("settings.maxDistance", systemImage: "location.circle")
                         .font(.subheadline)
                         .foregroundColor(.gmTextPrimary)
                     Spacer()
-                    Text("\(Int(maxDistance)) km")
+                    Text(String(format: String(localized: "filters.distance.value"), Int(maxDistance)))
                         .font(.subheadline.weight(.semibold))
                         .foregroundColor(.gmPurple)
                 }
@@ -197,7 +197,7 @@ struct SettingsView: View {
 
             // Cinsiyet tercihi
             VStack(alignment: .leading, spacing: 8) {
-                Label("Cinsiyet Tercihi", systemImage: "person.2")
+                Label("settings.genderPreference", systemImage: "person.2")
                     .font(.subheadline)
                     .foregroundColor(.gmTextPrimary)
 
@@ -247,35 +247,35 @@ struct SettingsView: View {
 
     @ViewBuilder
     private var notificationSection: some View {
-        settingsSection(title: "Bildirimler", icon: "bell.circle.fill") {
+        settingsSection(title: String(localized: "settings.notifications"), icon: "bell.circle.fill") {
             settingsToggle(
                 icon: "heart.fill",
-                title: "Eslesme Bildirimleri",
-                subtitle: "Yeni eslesmelerden haberdar ol",
+                title: String(localized: "settings.notifications.matches"),
+                subtitle: String(localized: "settings.notifications.matches.subtitle"),
                 color: .gmPink,
                 isOn: $matchNotifications
             )
 
             settingsToggle(
                 icon: "bubble.fill",
-                title: "Mesaj Bildirimleri",
-                subtitle: "Yeni mesajlardan haberdar ol",
+                title: String(localized: "settings.notifications.messages"),
+                subtitle: String(localized: "settings.notifications.messages.subtitle"),
                 color: .gmCyan,
                 isOn: $messageNotifications
             )
 
             settingsToggle(
                 icon: "gamecontroller.fill",
-                title: "Oyun Davetleri",
-                subtitle: "Oyun davetlerinden haberdar ol",
+                title: String(localized: "settings.notifications.invites"),
+                subtitle: String(localized: "settings.notifications.invites.subtitle"),
                 color: .gmPurple,
                 isOn: $gameInviteNotifications
             )
 
             settingsToggle(
                 icon: "person.3.fill",
-                title: "LFG Bildirimleri",
-                subtitle: "Grup aramalari icin bildirim al",
+                title: String(localized: "settings.notifications.lfg"),
+                subtitle: String(localized: "settings.notifications.lfg.subtitle"),
                 color: .gmGreen,
                 isOn: $lfgNotifications
             )
@@ -286,27 +286,27 @@ struct SettingsView: View {
 
     @ViewBuilder
     private var privacySection: some View {
-        settingsSection(title: "Gizlilik", icon: "lock.circle.fill") {
+        settingsSection(title: String(localized: "settings.privacy"), icon: "lock.circle.fill") {
             settingsToggle(
                 icon: "eye.slash.fill",
-                title: "Profili Gizle",
-                subtitle: "Profilin eslesme kartlarinda gorunmez",
+                title: String(localized: "settings.hideProfile"),
+                subtitle: String(localized: "settings.hideProfile.subtitle"),
                 color: .gmOrange,
                 isOn: $hideProfile
             )
 
             settingsToggle(
                 icon: "location.fill",
-                title: "Konum Paylasimi",
-                subtitle: "Yaklasik konumunu paylas",
+                title: String(localized: "settings.shareLocation"),
+                subtitle: String(localized: "settings.shareLocation.subtitle"),
                 color: .gmCyan,
                 isOn: $shareLocation
             )
 
             settingsToggle(
                 icon: "circle.fill",
-                title: "Cevrimici Durumu",
-                subtitle: "Diger kullanicilar aktif oldugunu gorsun",
+                title: String(localized: "settings.privacy.showOnline"),
+                subtitle: String(localized: "settings.privacy.showOnline.subtitle"),
                 color: .gmGreen,
                 isOn: $showOnlineStatus
             )
@@ -317,7 +317,7 @@ struct SettingsView: View {
 
     @ViewBuilder
     private var premiumSection: some View {
-        settingsSection(title: "Premium", icon: "crown.fill") {
+        settingsSection(title: String(localized: "settings.premium"), icon: "crown.fill") {
             VStack(spacing: 12) {
                 // Mevcut plan durumu
                 HStack(spacing: 12) {
@@ -331,15 +331,15 @@ struct SettingsView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(
                             (viewModel.user?.isPremium ?? false)
-                                ? "Premium Uye" : "Ucretsiz Plan"
+                                ? String(localized: "settings.premiumMember") : String(localized: "settings.freePlan")
                         )
                         .font(.subheadline.weight(.bold))
                         .foregroundColor(.gmTextPrimary)
 
                         Text(
                             (viewModel.user?.isPremium ?? false)
-                                ? "Tum ozellikler aktif"
-                                : "Sinirli ozellikler"
+                                ? String(localized: "settings.allFeaturesActive")
+                                : String(localized: "settings.limitedFeatures")
                         )
                         .font(.caption)
                         .foregroundColor(.gmTextTertiary)
@@ -351,16 +351,16 @@ struct SettingsView: View {
                 if !(viewModel.user?.isPremium ?? false) {
                     // Yukselme ozellikleri
                     VStack(alignment: .leading, spacing: 6) {
-                        premiumFeature(text: "Sinirsiz swipe")
-                        premiumFeature(text: "6 fotograf yukleme")
-                        premiumFeature(text: "Kimin begendigini gor")
-                        premiumFeature(text: "Gelismis filtreler")
-                        premiumFeature(text: "Reklamsiz deneyim")
+                        premiumFeature(text: String(localized: "settings.premium.unlimitedSwipes"))
+                        premiumFeature(text: String(localized: "settings.premium.sixPhotos"))
+                        premiumFeature(text: String(localized: "settings.premium.seeWhoLikes"))
+                        premiumFeature(text: String(localized: "settings.premium.advancedFilters"))
+                        premiumFeature(text: String(localized: "settings.premium.adFree"))
                     }
                     .padding(.vertical, 4)
 
                     GlowButton(
-                        title: "Premium'a Yukselt",
+                        title: String(localized: "settings.upgradeToPremium"),
                         icon: "crown.fill",
                         style: .primary,
                         size: .medium
@@ -389,22 +389,22 @@ struct SettingsView: View {
 
     @ViewBuilder
     private var supportSection: some View {
-        settingsSection(title: "Destek", icon: "questionmark.circle.fill") {
-            settingsRow(icon: "questionmark.circle", title: "Yardim", color: .gmCyan, hasChevron: true)
-            settingsRow(icon: "text.bubble", title: "SSS", color: .gmCyan, hasChevron: true)
-            settingsRow(icon: "envelope", title: "Bize Ulasin", color: .gmCyan, hasChevron: true)
+        settingsSection(title: String(localized: "settings.support"), icon: "questionmark.circle.fill") {
+            settingsRow(icon: "questionmark.circle", title: String(localized: "settings.help"), color: .gmCyan, hasChevron: true)
+            settingsRow(icon: "text.bubble", title: String(localized: "settings.faq"), color: .gmCyan, hasChevron: true)
+            settingsRow(icon: "envelope", title: String(localized: "settings.contactUs"), color: .gmCyan, hasChevron: true)
 
             Divider().background(Color.gmBorder)
 
             settingsRow(
                 icon: "hand.raised.fill",
-                title: "Gizlilik Politikasi",
+                title: String(localized: "settings.privacyPolicy"),
                 color: .gmTextTertiary,
                 hasChevron: true
             )
             settingsRow(
                 icon: "doc.text",
-                title: "Kullanim Kosullari",
+                title: String(localized: "settings.terms"),
                 color: .gmTextTertiary,
                 hasChevron: true
             )
@@ -423,7 +423,7 @@ struct SettingsView: View {
                 HStack(spacing: 10) {
                     Image(systemName: "rectangle.portrait.and.arrow.right")
                         .font(.body.weight(.medium))
-                    Text("Cikis Yap")
+                    Text("common.logout")
                         .font(.body.weight(.semibold))
                     Spacer()
                 }
@@ -444,7 +444,7 @@ struct SettingsView: View {
                 HStack(spacing: 10) {
                     Image(systemName: "trash.fill")
                         .font(.body.weight(.medium))
-                    Text("Hesabi Sil")
+                    Text("settings.deleteAccount")
                         .font(.body.weight(.semibold))
                     Spacer()
                 }
@@ -608,7 +608,7 @@ struct SettingsView: View {
     private var maskedEmail: String {
         // Firebase Auth'dan e-posta alinir; burada ornek gosterim
         guard let email = viewModel.user?.gamerTag else {
-            return "Giris yapilmamis"
+            return String(localized: "settings.notSignedIn")
         }
         let parts = email.split(separator: "@")
         guard parts.count == 2 else { return email }

@@ -68,10 +68,10 @@ struct LoginView: View {
                 }
             }
             .navigationBarHidden(true)
-            .alert("Hata", isPresented: $authViewModel.showError) {
-                Button("Tamam", role: .cancel) {}
+            .alert("common.error", isPresented: $authViewModel.showError) {
+                Button("common.ok", role: .cancel) {}
             } message: {
-                Text(authViewModel.errorMessage ?? "Bilinmeyen bir hata olustu.")
+                Text(authViewModel.errorMessage ?? String(localized: "common.unknownError"))
             }
             .sheet(isPresented: $showResetPassword) {
                 resetPasswordSheet
@@ -155,7 +155,7 @@ struct LoginView: View {
             // E-posta alani
             gamingTextField(
                 icon: "envelope.fill",
-                placeholder: "E-posta",
+                placeholder: String(localized: "auth.email"),
                 text: $email,
                 keyboardType: .emailAddress,
                 isSecure: false
@@ -164,7 +164,7 @@ struct LoginView: View {
             // Sifre alani
             gamingTextField(
                 icon: "lock.fill",
-                placeholder: "Sifre",
+                placeholder: String(localized: "auth.password"),
                 text: $password,
                 keyboardType: .default,
                 isSecure: true
@@ -215,7 +215,7 @@ struct LoginView: View {
 
     private var signInButton: some View {
         GlowButton(
-            title: "Giris Yap",
+            title: String(localized: "auth.signIn"),
             icon: "arrow.right.circle.fill",
             style: .primary,
             size: .large,
@@ -234,7 +234,7 @@ struct LoginView: View {
             resetEmail = email
             showResetPassword = true
         } label: {
-            Text("Sifremi Unuttum")
+            Text("auth.forgotPassword")
                 .font(.subheadline.weight(.medium))
                 .foregroundColor(.gmPurple)
         }
@@ -248,7 +248,7 @@ struct LoginView: View {
                 .frame(height: 1)
                 .foregroundColor(.gmBorder)
 
-            Text("veya")
+            Text("common.or")
                 .font(.caption)
                 .foregroundColor(.gmTextTertiary)
 
@@ -305,10 +305,10 @@ struct LoginView: View {
                 .environmentObject(authViewModel)
         } label: {
             HStack(spacing: 4) {
-                Text("Hesabin yok mu?")
+                Text("auth.noAccount")
                     .foregroundColor(.gmTextSecondary)
 
-                Text("Kayit Ol")
+                Text("auth.signUp")
                     .foregroundColor(.gmPurple)
                     .fontWeight(.bold)
             }
@@ -329,7 +329,7 @@ struct LoginView: View {
                     .progressViewStyle(CircularProgressViewStyle(tint: .gmPurple))
                     .scaleEffect(1.5)
 
-                Text("Giris yapiliyor...")
+                Text("auth.signIn.loading")
                     .font(.subheadline)
                     .foregroundColor(.gmTextSecondary)
             }
@@ -358,11 +358,11 @@ struct LoginView: View {
                         .padding(.top, 32)
 
                     VStack(spacing: 8) {
-                        Text("Sifre Sifirlama")
+                        Text("auth.resetPassword.title")
                             .font(.title2.weight(.bold))
                             .foregroundColor(.gmTextPrimary)
 
-                        Text("E-posta adresinize sifre sifirlama baglantisi gonderecegiz.")
+                        Text("auth.resetPassword.subtitle")
                             .font(.subheadline)
                             .foregroundColor(.gmTextSecondary)
                             .multilineTextAlignment(.center)
@@ -371,7 +371,7 @@ struct LoginView: View {
 
                     gamingTextField(
                         icon: "envelope.fill",
-                        placeholder: "E-posta adresiniz",
+                        placeholder: String(localized: "auth.resetPassword.emailPlaceholder"),
                         text: $resetEmail,
                         keyboardType: .emailAddress,
                         isSecure: false
@@ -379,7 +379,7 @@ struct LoginView: View {
                     .padding(.horizontal, 24)
 
                     GlowButton(
-                        title: "Sifirlama Baglantisi Gonder",
+                        title: String(localized: "auth.resetPassword.send"),
                         icon: "paperplane.fill",
                         style: .primary,
                         size: .large,
@@ -398,7 +398,7 @@ struct LoginView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Kapat") {
+                    Button("common.close") {
                         showResetPassword = false
                     }
                     .foregroundColor(.gmPurple)

@@ -43,7 +43,7 @@ struct LeaderboardView: View {
                 }
             }
         }
-        .navigationTitle("Siralama")
+        .navigationTitle("leaderboard.title")
         .navigationBarTitleDisplayMode(.large)
         .task {
             await viewModel.loadLeaderboard()
@@ -329,7 +329,7 @@ struct LeaderboardView: View {
         HStack(spacing: 3) {
             Image(systemName: "star.fill")
                 .font(.system(size: 8))
-            Text("Lv.\(level)")
+            Text(String(format: String(localized: "leaderboard.levelShort"), level))
                 .font(.caption2.weight(.bold))
         }
         .foregroundColor(.gmYellow)
@@ -347,7 +347,7 @@ struct LeaderboardView: View {
                 .font(.system(size: 14, weight: .bold))
                 .foregroundColor(.gmPurple)
 
-            Text("Sen: #\(entry.rank)")
+            Text(String(format: String(localized: "leaderboard.youRank"), entry.rank))
                 .font(.subheadline.weight(.heavy))
                 .foregroundColor(.white)
 
@@ -387,7 +387,7 @@ struct LeaderboardView: View {
             ProgressView()
                 .progressViewStyle(CircularProgressViewStyle(tint: .gmPurple))
                 .scaleEffect(1.2)
-            Text("Siralama yukleniyor...")
+            Text("leaderboard.loading")
                 .font(.subheadline)
                 .foregroundColor(.gmTextSecondary)
             Spacer()
@@ -404,11 +404,11 @@ struct LeaderboardView: View {
                 .font(.system(size: 48))
                 .foregroundColor(.gmPurple.opacity(0.5))
 
-            Text("Siralama tablosu bos")
+            Text("leaderboard.empty.title")
                 .font(.title3.weight(.bold))
                 .foregroundColor(.white)
 
-            Text("Henuz yeterli veri yok. Oyun oyna, esles ve siralamada yuksel!")
+            Text("leaderboard.empty.message")
                 .font(.subheadline)
                 .foregroundColor(.gmTextSecondary)
                 .multilineTextAlignment(.center)

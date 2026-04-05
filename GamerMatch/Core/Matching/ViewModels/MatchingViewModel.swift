@@ -90,7 +90,7 @@ class MatchingViewModel: ObservableObject {
             potentialMatches = profiles
             currentIndex = 0
         } catch {
-            errorMessage = "Profiller yuklenirken hata olustu. Tekrar deneyin."
+            errorMessage = String(localized: "discover.error.loadFailed")
         }
 
         isLoading = false
@@ -104,7 +104,7 @@ class MatchingViewModel: ObservableObject {
     ///   - currentUser: Mevcut kullanici
     func swipeRight(on user: User, currentUser: User) async {
         guard canSwipe else {
-            errorMessage = "Gunluk swipe hakkiniz doldu. Premium'a gecin!"
+            errorMessage = String(localized: "discover.error.swipesExhausted")
             HapticManager.warning()
             return
         }
@@ -124,7 +124,7 @@ class MatchingViewModel: ObservableObject {
                 handleMatch(with: user, currentUser: currentUser)
             }
         } catch {
-            errorMessage = "Swipe islemi basarisiz oldu."
+            errorMessage = String(localized: "discover.error.swipeFailed")
             HapticManager.error()
         }
     }
@@ -135,7 +135,7 @@ class MatchingViewModel: ObservableObject {
     ///   - currentUser: Mevcut kullanici
     func swipeLeft(on user: User, currentUser: User) async {
         guard canSwipe else {
-            errorMessage = "Gunluk swipe hakkiniz doldu. Premium'a gecin!"
+            errorMessage = String(localized: "discover.error.swipesExhausted")
             HapticManager.warning()
             return
         }
@@ -150,7 +150,7 @@ class MatchingViewModel: ObservableObject {
             remainingSwipes -= 1
             advanceToNextProfile()
         } catch {
-            errorMessage = "Swipe islemi basarisiz oldu."
+            errorMessage = String(localized: "discover.error.swipeFailed")
             HapticManager.error()
         }
     }
@@ -161,7 +161,7 @@ class MatchingViewModel: ObservableObject {
     ///   - currentUser: Mevcut kullanici
     func superLike(on user: User, currentUser: User) async {
         guard canSuperLike else {
-            errorMessage = "Gunluk Super Like hakkiniz doldu."
+            errorMessage = String(localized: "discover.error.superLikesExhausted")
             HapticManager.warning()
             return
         }
@@ -182,7 +182,7 @@ class MatchingViewModel: ObservableObject {
                 handleMatch(with: user, currentUser: currentUser)
             }
         } catch {
-            errorMessage = "Super Like gonderilemedi."
+            errorMessage = String(localized: "discover.error.superLikeFailed")
             HapticManager.error()
         }
     }
@@ -198,7 +198,7 @@ class MatchingViewModel: ObservableObject {
             remainingSwipes += 1
             HapticManager.selection()
         } catch {
-            errorMessage = "Geri alma islemi basarisiz oldu."
+            errorMessage = String(localized: "discover.error.undoFailed")
             HapticManager.error()
         }
     }
