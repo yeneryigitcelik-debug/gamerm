@@ -76,7 +76,7 @@ struct MessageBubbleView: View {
                     .font(.system(size: 18))
                     .foregroundColor(.gmCyan)
 
-                Text("Oyun Daveti!")
+                Text("chat.bubble.gameInviteTitle")
                     .font(.subheadline.weight(.bold))
                     .foregroundColor(.white)
             }
@@ -98,7 +98,7 @@ struct MessageBubbleView: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundColor(.white)
 
-                    Text("Hadi beraber oynayalim!")
+                    Text("chat.bubble.gameInviteSubtitle")
                         .font(.caption)
                         .foregroundColor(.gmTextSecondary)
                 }
@@ -110,7 +110,7 @@ struct MessageBubbleView: View {
                     Button {
                         // Daveti kabul et
                     } label: {
-                        Text("Kabul Et")
+                        Text("chat.bubble.accept")
                             .font(.caption.weight(.bold))
                             .foregroundColor(.white)
                             .frame(maxWidth: .infinity)
@@ -122,7 +122,7 @@ struct MessageBubbleView: View {
                     Button {
                         // Daveti reddet
                     } label: {
-                        Text("Reddet")
+                        Text("chat.bubble.decline")
                             .font(.caption.weight(.bold))
                             .foregroundColor(.gmTextSecondary)
                             .frame(maxWidth: .infinity)
@@ -190,7 +190,7 @@ struct MessageBubbleView: View {
                     Image(systemName: "play.rectangle.fill")
                         .font(.title)
                         .foregroundColor(.gmPurple)
-                    Text("GIF")
+                    Text("chat.room.attach.gif")
                         .font(.caption.weight(.bold))
                         .foregroundColor(.gmTextSecondary)
                 }

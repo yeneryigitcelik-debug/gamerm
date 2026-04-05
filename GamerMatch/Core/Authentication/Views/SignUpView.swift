@@ -115,17 +115,17 @@ struct SignUpView: View {
                 } label: {
                     HStack(spacing: 4) {
                         Image(systemName: "chevron.left")
-                        Text("Geri")
+                        Text("common.back")
                     }
                     .foregroundColor(.gmPurple)
                     .font(.subheadline.weight(.medium))
                 }
             }
         }
-        .alert("Hata", isPresented: $authViewModel.showError) {
-            Button("Tamam", role: .cancel) {}
+        .alert("common.error", isPresented: $authViewModel.showError) {
+            Button("common.ok", role: .cancel) {}
         } message: {
-            Text(authViewModel.errorMessage ?? "Bilinmeyen bir hata olustu.")
+            Text(authViewModel.errorMessage ?? String(localized: "common.unknownError"))
         }
     }
 
@@ -170,11 +170,11 @@ struct SignUpView: View {
                 )
                 .neonGlow(color: .gmCyan, radius: 16)
 
-            Text("Hesap Olustur")
+            Text("auth.signUp.createAccount")
                 .font(.title.weight(.bold))
                 .foregroundColor(.gmTextPrimary)
 
-            Text("Oyun dunyasina adim at")
+            Text("auth.signUp.tagline")
                 .font(.subheadline)
                 .foregroundColor(.gmTextSecondary)
         }
@@ -185,12 +185,12 @@ struct SignUpView: View {
 
     private var personalInfoSection: some View {
         VStack(alignment: .leading, spacing: 16) {
-            sectionTitle("Kisisel Bilgiler")
+            sectionTitle(String(localized: "auth.signUp.section.personalInfo"))
 
             // Gorunen ad
             gamingTextField(
                 icon: "person.fill",
-                placeholder: "Gorunen Ad",
+                placeholder: String(localized: "auth.signUp.displayName"),
                 text: $displayName,
                 keyboardType: .default,
                 isSecure: false
@@ -228,7 +228,7 @@ struct SignUpView: View {
                 TextField(
                     "",
                     text: $gamerTag,
-                    prompt: Text("GamerTag")
+                    prompt: Text("auth.signUp.gamerTag")
                         .foregroundColor(.gmTextTertiary)
                 )
                 .foregroundColor(.gmTextPrimary)
@@ -258,7 +258,7 @@ struct SignUpView: View {
 
             // GamerTag uzunluk bilgisi
             if !gamerTag.isEmpty {
-                Text("\(gamerTag.count)/\(AppConstants.Profile.gamerTagMaxLength) karakter")
+                Text(String(format: String(localized: "auth.signUp.gamerTagCharCount"), gamerTag.count, AppConstants.Profile.gamerTagMaxLength))
                     .font(.caption2)
                     .foregroundColor(
                         gamerTag.count > AppConstants.Profile.gamerTagMaxLength
@@ -273,12 +273,12 @@ struct SignUpView: View {
 
     private var accountInfoSection: some View {
         VStack(alignment: .leading, spacing: 16) {
-            sectionTitle("Hesap Bilgileri")
+            sectionTitle(String(localized: "auth.signUp.section.accountInfo"))
 
             // E-posta
             gamingTextField(
                 icon: "envelope.fill",
-                placeholder: "E-posta",
+                placeholder: String(localized: "auth.email"),
                 text: $email,
                 keyboardType: .emailAddress,
                 isSecure: false
@@ -287,7 +287,7 @@ struct SignUpView: View {
             // Sifre
             gamingTextField(
                 icon: "lock.fill",
-                placeholder: "Sifre (en az 6 karakter)",
+                placeholder: String(localized: "auth.signUp.passwordHint"),
                 text: $password,
                 keyboardType: .default,
                 isSecure: true
@@ -296,7 +296,7 @@ struct SignUpView: View {
             // Sifre tekrar
             gamingTextField(
                 icon: "lock.rotation",
-                placeholder: "Sifre Tekrar",
+                placeholder: String(localized: "auth.confirmPassword"),
                 text: $confirmPassword,
                 keyboardType: .default,
                 isSecure: true
@@ -306,7 +306,7 @@ struct SignUpView: View {
             if !confirmPassword.isEmpty {
                 HStack(spacing: 6) {
                     Image(systemName: password == confirmPassword ? "checkmark.circle.fill" : "xmark.circle.fill")
-                    Text(password == confirmPassword ? "Sifreler eslesiyor" : "Sifreler eslesmiyor")
+                    Text(password == confirmPassword ? "auth.signUp.passwordsMatch" : "auth.signUp.passwordsMismatch")
                 }
                 .font(.caption)
                 .foregroundColor(password == confirmPassword ? .gmGreen : .gmRed)
@@ -319,7 +319,7 @@ struct SignUpView: View {
 
     private var ageSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Dogum Tarihi")
+            sectionTitle(String(localized: "auth.signUp.birthdate"))
 
             Button {
                 withAnimation(.spring(response: 0.35)) {
@@ -337,7 +337,7 @@ struct SignUpView: View {
 
                     Spacer()
 
-                    Text("\(calculatedAge) yas")
+                    Text(String(format: String(localized: "auth.signUp.ageYears"), calculatedAge))
                         .font(.subheadline.weight(.semibold))
                         .foregroundColor(calculatedAge >= AppConstants.App.minAge ? .gmGreen : .gmRed)
                         .padding(.horizontal, 12)
@@ -380,7 +380,7 @@ struct SignUpView: View {
             if calculatedAge < AppConstants.App.minAge {
                 HStack(spacing: 6) {
                     Image(systemName: "exclamationmark.triangle.fill")
-                    Text("Uygulamayi kullanmak icin en az \(AppConstants.App.minAge) yasinda olmalisiniz.")
+                    Text(String(format: String(localized: "auth.signUp.minAgeWarning"), AppConstants.App.minAge))
                 }
                 .font(.caption)
                 .foregroundColor(.gmRed)
@@ -393,7 +393,7 @@ struct SignUpView: View {
 
     private var genderSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionTitle("Cinsiyet")
+            sectionTitle(String(localized: "auth.signUp.gender"))
 
             HStack(spacing: 10) {
                 ForEach(Gender.allCases, id: \.self) { gender in
@@ -461,7 +461,7 @@ struct SignUpView: View {
 
     private var signUpButton: some View {
         GlowButton(
-            title: "Kayit Ol",
+            title: String(localized: "auth.signUp"),
             icon: "person.badge.plus",
             style: .primary,
             size: .large,
@@ -478,10 +478,10 @@ struct SignUpView: View {
             dismiss()
         } label: {
             HStack(spacing: 4) {
-                Text("Zaten hesabin var mi?")
+                Text("auth.hasAccount")
                     .foregroundColor(.gmTextSecondary)
 
-                Text("Giris Yap")
+                Text("auth.signIn")
                     .foregroundColor(.gmPurple)
                     .fontWeight(.bold)
             }
@@ -502,7 +502,7 @@ struct SignUpView: View {
                     .progressViewStyle(CircularProgressViewStyle(tint: .gmPurple))
                     .scaleEffect(1.5)
 
-                Text("Hesap olusturuluyor...")
+                Text("auth.signUp.loading")
                     .font(.subheadline)
                     .foregroundColor(.gmTextSecondary)
             }
@@ -570,28 +570,28 @@ struct SignUpView: View {
         validationErrors.removeAll()
 
         if displayName.trimmingCharacters(in: .whitespaces).isEmpty {
-            validationErrors.append("Gorunen ad gereklidir.")
+            validationErrors.append(String(localized: "auth.signUp.validation.displayNameRequired"))
         }
         if gamerTag.count < AppConstants.Profile.gamerTagMinLength {
-            validationErrors.append("GamerTag en az \(AppConstants.Profile.gamerTagMinLength) karakter olmalidir.")
+            validationErrors.append(String(format: String(localized: "auth.signUp.validation.gamerTagMin"), AppConstants.Profile.gamerTagMinLength))
         }
         if gamerTag.count > AppConstants.Profile.gamerTagMaxLength {
-            validationErrors.append("GamerTag en fazla \(AppConstants.Profile.gamerTagMaxLength) karakter olabilir.")
+            validationErrors.append(String(format: String(localized: "auth.signUp.validation.gamerTagMax"), AppConstants.Profile.gamerTagMaxLength))
         }
         if email.trimmingCharacters(in: .whitespaces).isEmpty || !email.contains("@") {
-            validationErrors.append("Gecerli bir e-posta adresi girin.")
+            validationErrors.append(String(localized: "auth.error.invalidEmail"))
         }
         if password.count < 6 {
-            validationErrors.append("Sifre en az 6 karakter olmalidir.")
+            validationErrors.append(String(localized: "auth.signUp.validation.passwordMin"))
         }
         if password != confirmPassword {
-            validationErrors.append("Sifreler eslesmiyor.")
+            validationErrors.append(String(localized: "auth.error.passwordMismatch"))
         }
         if calculatedAge < AppConstants.App.minAge {
-            validationErrors.append("En az \(AppConstants.App.minAge) yasinda olmalisiniz.")
+            validationErrors.append(String(format: String(localized: "auth.signUp.validation.minAge"), AppConstants.App.minAge))
         }
         if selectedGender == nil {
-            validationErrors.append("Lutfen cinsiyet secin.")
+            validationErrors.append(String(localized: "auth.signUp.validation.selectGender"))
         }
 
         showValidation = true

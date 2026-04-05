@@ -81,7 +81,7 @@ struct FiltersView: View {
                 .padding(.vertical, 16)
             }
             .background(Color.gmDarkBg)
-            .navigationTitle("Filtreler")
+            .navigationTitle(String(localized: "filters.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -102,7 +102,7 @@ struct FiltersView: View {
     // MARK: - Yas Araligi
 
     private var ageRangeSection: some View {
-        FilterSectionView(title: "Yas Araligi", icon: "person.2.fill") {
+        FilterSectionView(title: String(localized: "filters.ageRange"), icon: "person.2.fill") {
             VStack(spacing: 12) {
                 // Yas gostergesi
                 HStack {
@@ -124,7 +124,7 @@ struct FiltersView: View {
 
                 // Minimum yas slider
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Min Yas")
+                    Text("filters.ageMin")
                         .font(.caption)
                         .foregroundColor(.gmTextTertiary)
 
@@ -144,7 +144,7 @@ struct FiltersView: View {
 
                 // Maksimum yas slider
                 VStack(alignment: .leading, spacing: 4) {
-                    Text("Max Yas")
+                    Text("filters.ageMax")
                         .font(.caption)
                         .foregroundColor(.gmTextTertiary)
 
@@ -168,17 +168,17 @@ struct FiltersView: View {
     // MARK: - Mesafe
 
     private var distanceSection: some View {
-        FilterSectionView(title: "Maksimum Mesafe", icon: "location.fill") {
+        FilterSectionView(title: String(localized: "filters.maxDistance"), icon: "location.fill") {
             VStack(spacing: 8) {
                 HStack {
-                    Text("\(Int(maxDistance)) km")
+                    Text(String(format: String(localized: "filters.distance.value"), Int(maxDistance)))
                         .font(.title3.weight(.bold))
                         .foregroundColor(.gmCyan)
 
                     Spacer()
 
                     if maxDistance >= 200 {
-                        Text("Sinirsiz")
+                        Text("filters.distance.unlimited")
                             .font(.caption)
                             .foregroundColor(.gmTextTertiary)
                     }
@@ -195,11 +195,11 @@ struct FiltersView: View {
                 }
 
                 HStack {
-                    Text("1 km")
+                    Text(String(format: String(localized: "filters.distance.value"), 1))
                         .font(.caption2)
                         .foregroundColor(.gmTextTertiary)
                     Spacer()
-                    Text("200 km")
+                    Text(String(format: String(localized: "filters.distance.value"), 200))
                         .font(.caption2)
                         .foregroundColor(.gmTextTertiary)
                 }
@@ -210,7 +210,7 @@ struct FiltersView: View {
     // MARK: - Cinsiyet
 
     private var genderSection: some View {
-        FilterSectionView(title: "Cinsiyet Tercihi", icon: "person.fill.questionmark") {
+        FilterSectionView(title: String(localized: "filters.genderPreference"), icon: "person.fill.questionmark") {
             FlowLayout(spacing: 8) {
                 ForEach(Gender.allCases, id: \.self) { gender in
                     FilterChip(
@@ -229,7 +229,7 @@ struct FiltersView: View {
     // MARK: - Platform
 
     private var platformSection: some View {
-        FilterSectionView(title: "Platform", icon: "gamecontroller.fill") {
+        FilterSectionView(title: String(localized: "filters.platforms"), icon: "gamecontroller.fill") {
             FlowLayout(spacing: 8) {
                 ForEach(GamingPlatform.allCases, id: \.self) { platform in
                     FilterChip(
@@ -248,7 +248,7 @@ struct FiltersView: View {
     // MARK: - Oyun Turu
 
     private var genreSection: some View {
-        FilterSectionView(title: "Oyun Turu", icon: "square.grid.2x2.fill") {
+        FilterSectionView(title: String(localized: "filters.gameGenre"), icon: "square.grid.2x2.fill") {
             FlowLayout(spacing: 8) {
                 ForEach(GameGenre.allCases, id: \.self) { genre in
                     FilterChip(
@@ -267,7 +267,7 @@ struct FiltersView: View {
     // MARK: - Yetenek Seviyesi
 
     private var skillLevelSection: some View {
-        FilterSectionView(title: "Yetenek Seviyesi", icon: "chart.bar.fill") {
+        FilterSectionView(title: String(localized: "filters.skillLevel"), icon: "chart.bar.fill") {
             FlowLayout(spacing: 8) {
                 ForEach(SkillLevel.allCases, id: \.self) { level in
                     FilterChip(
@@ -286,7 +286,7 @@ struct FiltersView: View {
     // MARK: - Oyun Zamani
 
     private var timeSlotSection: some View {
-        FilterSectionView(title: "Oyun Zamani", icon: "clock.fill") {
+        FilterSectionView(title: String(localized: "filters.playTime"), icon: "clock.fill") {
             FlowLayout(spacing: 8) {
                 ForEach(TimeSlot.allCases, id: \.self) { slot in
                     FilterChip(
@@ -312,7 +312,7 @@ struct FiltersView: View {
     private var togglesSection: some View {
         VStack(spacing: 0) {
             FilterToggleRow(
-                title: "Sadece dogrulanmis",
+                title: String(localized: "filters.verifiedOnly"),
                 icon: "checkmark.seal.fill",
                 iconColor: .gmCyan,
                 isOn: $showOnlyVerified
@@ -322,7 +322,7 @@ struct FiltersView: View {
                 .overlay(Color.gmBorder)
 
             FilterToggleRow(
-                title: "Sadece cevrimici",
+                title: String(localized: "filters.onlineOnly"),
                 icon: "circle.fill",
                 iconColor: .green,
                 isOn: $showOnlyOnline
@@ -347,7 +347,7 @@ struct FiltersView: View {
             } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "arrow.counterclockwise")
-                    Text("Sifirla")
+                    Text("filters.reset")
                 }
                 .font(.body.weight(.semibold))
                 .foregroundColor(.gmTextSecondary)
@@ -368,7 +368,7 @@ struct FiltersView: View {
             } label: {
                 HStack(spacing: 6) {
                     Image(systemName: "checkmark")
-                    Text("Uygula")
+                    Text("common.apply")
                 }
                 .font(.body.weight(.bold))
                 .foregroundColor(.white)

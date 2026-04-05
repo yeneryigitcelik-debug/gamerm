@@ -152,6 +152,363 @@
 "discover.superLike" = "Super Like";
 "discover.boost" = "Boost";
 
+/* MARK: - Swipe overlays */
+"swipe.like" = "LIKE";
+"swipe.nope" = "NOPE";
+"swipe.superLike" = "SUPER LIKE";
+
+/* MARK: - App brand */
+"app.tagline" = "Find Your Player Two";
+
+/* MARK: - Auth extras */
+"auth.error.emailRequired" = "Please enter your email address.";
+"auth.error.minAge" = "You must be at least %d to use GamerMatch.";
+"auth.signUp.tagline" = "Create your account";
+"auth.signUp.section.personalInfo" = "Personal info";
+"auth.signUp.section.accountInfo" = "Account info";
+"auth.signUp.gamerTag" = "Gamer tag";
+"auth.signUp.gamerTagCharCount" = "%d / %d";
+"auth.signUp.passwordHint" = "At least 8 characters";
+"auth.signUp.passwordsMatch" = "Passwords match";
+"auth.signUp.passwordsMismatch" = "Passwords don’t match";
+"auth.signUp.ageYears" = "%d years old";
+"auth.signUp.minAgeWarning" = "You must be at least %d years old.";
+"auth.signUp.gender" = "Gender";
+"auth.signUp.loading" = "Creating your account…";
+"auth.signUp.validation.displayNameRequired" = "Please enter a display name.";
+"auth.signUp.validation.gamerTagMin" = "Gamer tag must be at least %d characters.";
+"auth.signUp.validation.gamerTagMax" = "Gamer tag can be up to %d characters.";
+"auth.signUp.validation.passwordMin" = "Password must be at least %d characters.";
+"auth.signUp.validation.minAge" = "You must be at least %d years old.";
+"auth.signUp.validation.selectGender" = "Please pick a gender.";
+
+/* MARK: - Setup extras */
+"setup.style.title" = "Your playstyle";
+"setup.style.subtitle" = "How do you usually roll?";
+"setup.style.competitive.desc" = "I love climbing ranks and winning.";
+"setup.style.casual.desc" = "I play for fun and love a chill vibe.";
+"setup.style.mixed.desc" = "Both ranked grinding and casual play.";
+"setup.style.contentCreator.desc" = "Streaming and creating content is my thing.";
+"setup.style.speedrunner.desc" = "I’m all about breaking records and going fast.";
+"setup.style.collector.desc" = "I collect every achievement and explore it all.";
+"setup.skill.title" = "Your skill level";
+"setup.skill.subtitle" = "Where do you place yourself?";
+"setup.skill.noob.desc" = "Just started, still learning.";
+"setup.skill.casual.desc" = "I play now and then.";
+"setup.skill.average.desc" = "I’m an average player.";
+"setup.skill.aboveAverage.desc" = "I’m above average.";
+"setup.skill.pro.desc" = "I play at a pro level.";
+"setup.skill.esports.desc" = "Tournament and esports experience.";
+"setup.lookingFor.title" = "What are you looking for?";
+"setup.lookingFor.subtitle" = "Pick as many as you like.";
+"setup.linking.title" = "Link your accounts";
+"setup.linking.subtitle" = "Connect your gaming accounts — optional, you can add later.";
+"setup.linking.steam.placeholder" = "Steam Community ID";
+"setup.linking.riot.placeholder" = "Username#TAG";
+"setup.linking.discord.placeholder" = "username";
+"setup.linking.optionalNote" = "Linking is optional. You can add accounts anytime from profile settings.";
+"setup.complete" = "Finish";
+"setup.creatingProfile" = "Creating your profile…";
+"setup.games.rangeSubtitle" = "Pick %d–%d titles.";
+"setup.games.selectedCount" = "%d selected";
+"setup.genres.title" = "Favorite genres";
+"setup.genres.subtitle" = "Pick the genres you love.";
+
+/* MARK: - Discover extras */
+"discover.swipesLeft" = "Swipes left: %lld";
+"discover.empty.loadingMore" = "Loading new players…";
+"discover.empty.checkBack" = "You’ve seen everyone nearby.\nNew gamers are on the way!";
+"discover.error.loadFailed" = "Couldn’t load profiles. Please try again.";
+"discover.error.swipesExhausted" = "You’re out of daily swipes. Upgrade to Premium!";
+"discover.error.swipeFailed" = "Swipe didn’t go through. Please try again.";
+"discover.error.superLikesExhausted" = "You’re out of daily Super Likes.";
+"discover.error.superLikeFailed" = "Couldn’t send Super Like.";
+"discover.error.undoFailed" = "Couldn’t undo your last swipe.";
+
+/* MARK: - Filters extras */
+"filters.ageMin" = "Min age";
+"filters.ageMax" = "Max age";
+"filters.maxDistance" = "Max distance";
+"filters.distance.unlimited" = "Unlimited";
+"filters.genderPreference" = "Gender preference";
+"filters.gameGenre" = "Game genre";
+"filters.skillLevel" = "Skill level";
+"filters.playTime" = "Play time";
+"filters.verifiedOnly" = "Verified only";
+"filters.onlineOnly" = "Online only";
+
+/* MARK: - Profile card extras */
+"profileCard.online" = "Online";
+"profileCard.level" = "Lvl %lld";
+"profileCard.match" = "Match";
+"profileCard.compatibility" = "Compat";
+"profileCard.about" = "About";
+"profileCard.gamerInfo" = "Gamer info";
+"profileCard.playTime" = "Play time";
+"profileCard.weekly" = "Weekly";
+"profileCard.lookingFor" = "Looking for";
+"profileCard.favoriteGames" = "Favorite games";
+"profileCard.personality" = "Personality";
+
+/* MARK: - Match popup extras */
+"match.later" = "Later";
+"match.commonGamesCount" = "You share %lld games!";
+"match.compatibilityPercent" = "%lld%% compatible";
+"match.sendMessage" = "Send message";
+"match.sendGameInvite" = "Send game invite";
+"match.label.perfect" = "Perfect match";
+"match.label.great" = "Great match";
+"match.label.good" = "Good match";
+"match.label.basic" = "Match";
+
+/* MARK: - Chat extras */
+"chat.list.conversations" = "Chats";
+"chat.list.player" = "Player";
+"chat.list.startPrompt" = "Say hi to get started";
+"chat.room.nowPlaying" = "Playing now: %@";
+"chat.room.unknownGame" = "Unknown";
+"chat.room.attach.gameInvite" = "Game invite";
+"chat.room.attach.gif" = "GIF";
+"chat.room.attach.clip" = "Game clip";
+"chat.bubble.gameInviteTitle" = "Game invite!";
+"chat.bubble.gameInviteSubtitle" = "Let’s play together!";
+"chat.bubble.accept" = "Accept";
+"chat.bubble.decline" = "Decline";
+"chat.invite.platform" = "Platform";
+"chat.invite.schedule" = "Schedule";
+"chat.invite.scheduleToggle" = "Schedule a specific time";
+"chat.invite.gameTime" = "Game time";
+"chat.invite.preview" = "Preview";
+"chat.invite.messagePlaceholder" = "Let’s squad up!";
+"chat.invite.noCommonGames" = "No shared games yet";
+"chat.invite.sendCTA" = "Send game invite";
+"chat.error.loadMatches" = "Couldn’t load your matches: %@";
+"chat.error.sendMessage" = "Couldn’t send your message: %@";
+"chat.error.sendInvite" = "Couldn’t send the game invite: %@";
+
+/* MARK: - Profile extras */
+"profile.myProfile" = "My profile";
+"profile.notFound" = "Profile not found";
+"profile.nextLevel" = "Next: %@ • %d XP";
+"profile.myGames" = "My games";
+"profile.myPlatforms" = "My platforms";
+"profile.playstyle" = "Playstyle";
+"profile.personality" = "Personality";
+"profile.about" = "About me";
+"profile.linkedAccounts" = "Linked accounts";
+"profile.notLinked" = "Not linked";
+"profile.gameStats" = "Game stats";
+"profile.levelUp.title" = "LEVEL UP!";
+"profile.levelUp.awesome" = "Awesome!";
+"profile.stats.matches" = "Matches";
+"profile.stats.games" = "Games";
+"profile.stats.level" = "Level";
+"profile.stats.levelValue" = "Lvl %d";
+"profile.error.notSignedIn" = "You need to sign in first.";
+
+/* MARK: - Edit profile extras */
+"edit.photos" = "Photos";
+"edit.addPhoto" = "Add photo";
+"edit.deletePhoto.title" = "Delete photo?";
+"edit.deletePhoto.message" = "This will remove the photo from your profile.";
+"edit.basicInfo" = "Basic info";
+"edit.displayName.placeholder" = "Your display name";
+"edit.gamerTag" = "Gamer tag";
+"edit.gamerTag.placeholder" = "GamerName123";
+"edit.gender" = "Gender";
+"edit.favoriteGames" = "Favorite games";
+"edit.noFavoriteGames" = "No favorite games yet";
+"edit.addGame" = "Add game";
+"edit.platforms" = "Platforms";
+"edit.playstyle" = "Playstyle";
+"edit.style" = "Style";
+"edit.skillLevel" = "Skill level";
+"edit.personalityTraits" = "Personality traits";
+"edit.gameAccounts" = "Game accounts";
+"edit.riotID.placeholder" = "Username#TAG";
+"edit.discord.placeholder" = "username";
+"edit.psnID.placeholder" = "PSN username";
+"edit.xbox.placeholder" = "Xbox gamertag";
+"edit.twitch.placeholder" = "Twitch username";
+"edit.gamerTag.tooShort" = "Gamer tag is too short.";
+"edit.gamerTag.tooLong" = "Gamer tag is too long.";
+"edit.gamerTag.invalidChars" = "Gamer tag has invalid characters.";
+
+/* MARK: - Stats extras */
+"stats.gameStats" = "Game stats";
+"stats.levelCaps" = "LEVEL";
+"stats.totalPlaytime" = "Total playtime";
+"stats.favoriteGenre" = "Favorite genre";
+"stats.mostPlayed" = "Most played";
+"stats.platform" = "Platform";
+"stats.style" = "Style";
+"stats.skillLevel" = "Skill level";
+"stats.unknown" = "Unknown";
+"stats.genreBreakdown" = "Genre breakdown";
+"stats.noGenres" = "No genres yet";
+"stats.platformStats" = "%@ stats";
+"stats.connected" = "Connected";
+"stats.connectAccounts.title" = "Connect your accounts";
+"stats.connectAccounts.message" = "Link Steam, Riot, PSN or Xbox to see your real stats.";
+"stats.connectAccount" = "Connect account";
+"stats.loading" = "Loading stats…";
+"stats.loadFailed" = "Couldn’t load stats.";
+"stats.hours" = "%d h";
+"stats.hoursK" = "%.1fK h";
+"stats.steam.totalGames" = "Games owned";
+"stats.steam.totalHours" = "Total hours";
+"stats.steam.lastTwoWeeks" = "Last 2 weeks";
+"stats.steam.achievements" = "Achievements";
+"stats.riot.rank" = "Rank";
+"stats.riot.winRate" = "Win rate";
+"stats.riot.totalMatches" = "Matches played";
+"stats.riot.mainRole" = "Main role";
+
+/* MARK: - Library extras */
+"library.myLibrary" = "My library";
+"library.searchPlaceholder" = "Search your library";
+"library.sort.name" = "Name";
+"library.sort.hours" = "Hours";
+"library.sort.recent" = "Recent";
+"library.platform" = "Platform";
+"library.genre" = "Genre";
+"library.noResults" = "No matches";
+"library.noResultsFor" = "Nothing matches “%@”";
+"library.addGame" = "Add game";
+"library.playtime" = "Playtime";
+"library.addToFavorites" = "Add to favorites";
+"library.removeFromFavorites" = "Remove from favorites";
+"library.rankLabel" = "Rank";
+
+/* MARK: - Settings extras */
+"settings.email" = "Email";
+"settings.changePassword" = "Change password";
+"settings.phoneNumber" = "Phone number";
+"settings.notSet" = "Not set";
+"settings.accountVerification" = "Account verification";
+"settings.verified" = "Verified";
+"settings.unverified" = "Unverified";
+"settings.matchPrefs" = "Match preferences";
+"settings.ageRange" = "Age range";
+"settings.maxDistance" = "Max distance";
+"settings.genderPreference" = "Gender preference";
+"settings.min" = "Min";
+"settings.max" = "Max";
+"settings.notifications.matches.subtitle" = "Get notified when someone matches with you";
+"settings.notifications.messages.subtitle" = "Ping me on new messages";
+"settings.notifications.invites.subtitle" = "Tell me about game invites";
+"settings.notifications.lfg" = "LFG posts";
+"settings.notifications.lfg.subtitle" = "New squads looking for players";
+"settings.hideProfile" = "Hide profile";
+"settings.hideProfile.subtitle" = "Pause discovery. You won’t appear in the swipe stack.";
+"settings.shareLocation" = "Share location";
+"settings.shareLocation.subtitle" = "Used to match with players nearby";
+"settings.privacy.showOnline.subtitle" = "Show matches when you’re online";
+"settings.premium" = "Premium";
+"settings.premiumMember" = "Premium member";
+"settings.freePlan" = "Free plan";
+"settings.allFeaturesActive" = "All features unlocked";
+"settings.limitedFeatures" = "Limited features";
+"settings.premium.unlimitedSwipes" = "Unlimited swipes";
+"settings.premium.sixPhotos" = "Up to 6 photos";
+"settings.premium.seeWhoLikes" = "See who liked you";
+"settings.premium.advancedFilters" = "Advanced filters";
+"settings.premium.adFree" = "Ad-free experience";
+"settings.upgradeToPremium" = "Upgrade to Premium";
+"settings.support" = "Support";
+"settings.faq" = "FAQ";
+"settings.contactUs" = "Contact us";
+"settings.deleteConfirm.title" = "Delete your account?";
+"settings.deleteConfirm.message" = "This is permanent. Your matches, chats and profile will all be gone.";
+"settings.deleteConfirm.action" = "Delete forever";
+"settings.notSignedIn" = "Not signed in";
+
+/* MARK: - LFG extras */
+"lfg.error.signInRequired" = "Sign in to post to the board.";
+"lfg.filter.game" = "Game";
+"lfg.filter.platform" = "Platform";
+"lfg.filter.time" = "Time";
+"lfg.author.you" = "You";
+"lfg.author.player" = "Player";
+"lfg.slots.label" = "%@ players";
+"lfg.time.soon" = "Soon";
+"lfg.time.today" = "Today %@";
+"lfg.time.now" = "Now";
+"lfg.action.yours" = "Yours";
+"lfg.action.join" = "Join";
+"lfg.action.leave" = "Leave";
+"lfg.deletePost" = "Delete post";
+"lfg.loading" = "Loading posts…";
+"lfg.form.game" = "Game";
+"lfg.form.platform" = "Platform";
+"lfg.form.title" = "Title";
+"lfg.form.title.placeholder" = "e.g. Ranked 5-stack LFM";
+"lfg.form.description" = "Description";
+"lfg.form.description.placeholder" = "Details, rules, what you expect…";
+"lfg.form.playerCount" = "Players needed";
+"lfg.form.time" = "Time";
+"lfg.form.scheduleToggle" = "Schedule a specific time";
+"lfg.form.dateTime" = "Date & time";
+"lfg.form.rankRequirement" = "Rank requirement (optional)";
+"lfg.form.rankRequirement.placeholder" = "e.g. Diamond+, Gold 3";
+
+/* MARK: - Events extras */
+"events.error.signInRequired" = "Sign in to host an event.";
+"events.error.joinSignIn" = "Sign in to join.";
+"events.error.leaveSignIn" = "Sign in to leave the event.";
+"events.error.createSignIn" = "Sign in to host an event.";
+"events.success.joined" = "You joined %@!";
+"events.success.left" = "You left %@.";
+"events.success.cancelled" = "%@ was cancelled.";
+"events.success.reminderSet" = "Reminder set!";
+"events.success.created" = "Event created!";
+"events.slotsLeft" = "%d spots left";
+"events.yourEvent" = "Your event";
+"events.leaveEvent" = "Leave event";
+"events.setReminder" = "Set reminder";
+"events.cancel" = "Cancel event";
+"events.detail.title" = "Event details";
+"events.detail.platform" = "Platform";
+"events.detail.teamSize" = "Team size";
+"events.detail.prize" = "Prize";
+"events.detail.rankRequirement" = "Rank requirement";
+"events.detail.entryFee" = "Entry fee";
+"events.detail.recurring" = "Recurring";
+"events.detail.rules" = "Rules";
+"events.form.type" = "Event type";
+"events.form.name.placeholder" = "Event title";
+"events.form.gameOptional" = "Game (optional)";
+"events.form.chooseGame" = "Choose a game";
+"events.form.platformOptional" = "Platform (optional)";
+"events.form.maxParticipants.count" = "Max participants: %d";
+"events.form.teamSizeOptional" = "Team size (optional)";
+"events.form.teamSize.placeholder" = "e.g. 5";
+"events.form.startDate" = "Start date";
+"events.form.start" = "Start";
+"events.form.end" = "End";
+"events.form.addEndDate" = "Add end date";
+"events.form.recurring" = "Recurring event";
+"events.form.recurring.placeholder" = "e.g. Every Friday 8 PM";
+"events.form.prizeOptional" = "Prize (optional)";
+"events.form.prize.placeholder" = "e.g. $100 gift card";
+"events.form.entryFeeOptional" = "Entry fee (optional)";
+"events.form.entryFee.placeholder" = "Free";
+"events.form.rankOptional" = "Rank requirement (optional)";
+"events.form.rank.placeholder" = "e.g. Diamond+";
+"events.form.rulesOptional" = "Rules (optional)";
+"events.form.rules.placeholder" = "Event rules and details…";
+
+/* MARK: - Leaderboard extras */
+"leaderboard.loading" = "Loading leaderboard…";
+"leaderboard.youRank" = "You #%lld";
+"leaderboard.levelShort" = "Lv %lld";
+
+/* MARK: - Notifications extras */
+"notifications.markRead" = "Mark as read";
+"notifications.section.today" = "Today";
+"notifications.section.yesterday" = "Yesterday";
+"notifications.section.thisWeek" = "This week";
+
 /* MARK: - Profile card */
 "profileCard.plays" = "Plays";
 "profileCard.mains" = "Mains";

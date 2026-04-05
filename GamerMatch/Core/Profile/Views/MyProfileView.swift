@@ -40,10 +40,10 @@ struct MyProfileView: View {
             .fullScreenCover(isPresented: $viewModel.showLevelUp) {
                 levelUpOverlay
             }
-            .alert("Hata", isPresented: $viewModel.showError) {
-                Button("Tamam", role: .cancel) {}
+            .alert("common.error", isPresented: $viewModel.showError) {
+                Button("common.ok", role: .cancel) {}
             } message: {
-                Text(viewModel.errorMessage ?? "Bilinmeyen bir hata olustu.")
+                Text(viewModel.errorMessage ?? String(localized: "common.unknownError"))
             }
             .task {
                 await viewModel.loadProfile()
@@ -172,13 +172,13 @@ struct MyProfileView: View {
     private func xpProgressSection(user: User) -> some View {
         VStack(spacing: 8) {
             HStack {
-                Text("Seviye \(user.level)")
+                Text(String(format: String(localized: "profile.level"), user.level))
                     .font(.subheadline.weight(.semibold))
                     .foregroundColor(.gmTextPrimary)
 
                 Spacer()
 
-                Text("\(user.xpPoints) XP")
+                Text(String(format: String(localized: "profile.xp"), user.xpPoints))
                     .font(.subheadline.weight(.medium))
                     .foregroundColor(.gmPurple)
             }
@@ -213,7 +213,7 @@ struct MyProfileView: View {
             // Sonraki seviye bilgisi
             let nextTier = AppConstants.Level.titles.first { $0.level > user.level }
             if let nextTier {
-                Text("Sonraki seviye: \(nextTier.title) (\(nextTier.xp) XP)")
+                Text(String(format: String(localized: "profile.nextLevel"), nextTier.title, nextTier.xp))
                     .font(.caption)
                     .foregroundColor(.gmTextTertiary)
             }
@@ -227,16 +227,16 @@ struct MyProfileView: View {
     @ViewBuilder
     private func statsRow(user: User) -> some View {
         HStack(spacing: 12) {
-            statCard(value: "42", label: "Match", icon: "heart.fill", color: .gmPink)
+            statCard(value: "42", label: String(localized: "profile.stats.matches"), icon: "heart.fill", color: .gmPink)
             statCard(
                 value: "\(user.gamerProfile.favoriteGames.count)",
-                label: "Oyun",
+                label: String(localized: "profile.stats.games"),
                 icon: "gamecontroller.fill",
                 color: .gmCyan
             )
             statCard(
-                value: "Lvl \(user.level)",
-                label: "Seviye",
+                value: String(format: String(localized: "profile.stats.levelValue"), user.level),
+                label: String(localized: "profile.stats.level"),
                 icon: "star.fill",
                 color: .gmYellow
             )
@@ -269,7 +269,7 @@ struct MyProfileView: View {
     @ViewBuilder
     private func aboutSection(bio: String) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader(title: "Hakkimda", icon: "person.text.rectangle")
+            sectionHeader(title: String(localized: "profile.about"), icon: "person.text.rectangle")
 
             Text(bio)
                 .font(.body)
@@ -287,14 +287,14 @@ struct MyProfileView: View {
     private func gamesSection(games: [Game]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                sectionHeader(title: "Oyunlarim", icon: "gamecontroller.fill")
+                sectionHeader(title: String(localized: "profile.myGames"), icon: "gamecontroller.fill")
 
                 Spacer()
 
                 Button {
                     showGameLibrary = true
                 } label: {
-                    Text("Tumu")
+                    Text("common.seeAll")
                         .font(.caption.weight(.semibold))
                         .foregroundColor(.gmPurple)
                 }
@@ -321,7 +321,7 @@ struct MyProfileView: View {
     @ViewBuilder
     private func platformsSection(platforms: [GamingPlatform]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader(title: "Platformlarim", icon: "desktopcomputer")
+            sectionHeader(title: String(localized: "profile.myPlatforms"), icon: "desktopcomputer")
 
             HStack(spacing: 12) {
                 ForEach(platforms, id: \.self) { platform in
@@ -339,7 +339,7 @@ struct MyProfileView: View {
     @ViewBuilder
     private func gamingStyleSection(profile: GamerProfile) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader(title: "Oyun Tarzim", icon: "flame.fill")
+            sectionHeader(title: String(localized: "profile.playstyle"), icon: "flame.fill")
 
             HStack(spacing: 10) {
                 // Oyun tarzi rozeti
@@ -373,7 +373,7 @@ struct MyProfileView: View {
     @ViewBuilder
     private func personalitySection(traits: [GamerTrait]) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader(title: "Kisilik", icon: "sparkles")
+            sectionHeader(title: String(localized: "profile.personality"), icon: "sparkles")
 
             FlowLayout(spacing: 8) {
                 ForEach(traits, id: \.self) { trait in
@@ -411,7 +411,7 @@ struct MyProfileView: View {
     @ViewBuilder
     private func linkedAccountsSection(profile: GamerProfile) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader(title: "Bagli Hesaplar", icon: "link")
+            sectionHeader(title: String(localized: "profile.linkedAccounts"), icon: "link")
 
             VStack(spacing: 8) {
                 linkedAccountRow(
@@ -472,7 +472,7 @@ struct MyProfileView: View {
                     .foregroundColor(.gmGreen)
                     .lineLimit(1)
             } else {
-                Text("Bagli degil")
+                Text("profile.notLinked")
                     .font(.caption)
                     .foregroundColor(.gmTextTertiary)
             }
@@ -486,7 +486,7 @@ struct MyProfileView: View {
     private var actionButtons: some View {
         VStack(spacing: 12) {
             GlowButton(
-                title: "Profili Duzenle",
+                title: String(localized: "profile.edit"),
                 icon: "pencil",
                 style: .primary,
                 size: .large
@@ -495,7 +495,7 @@ struct MyProfileView: View {
             }
 
             GlowButton(
-                title: "Oyun Istatistikleri",
+                title: String(localized: "profile.gameStats"),
                 icon: "chart.bar.fill",
                 style: .secondary,
                 size: .medium
@@ -516,7 +516,7 @@ struct MyProfileView: View {
             ProgressView()
                 .progressViewStyle(CircularProgressViewStyle(tint: .gmPurple))
                 .scaleEffect(1.5)
-            Text("Profil yukleniyor...")
+            Text("loading.profile")
                 .font(.subheadline)
                 .foregroundColor(.gmTextSecondary)
         }
@@ -530,10 +530,10 @@ struct MyProfileView: View {
             Image(systemName: "person.crop.circle.badge.exclamationmark")
                 .font(.system(size: 48))
                 .foregroundColor(.gmTextTertiary)
-            Text("Profil bulunamadi")
+            Text("profile.notFound")
                 .font(.headline)
                 .foregroundColor(.gmTextSecondary)
-            GlowButton(title: "Tekrar Dene", icon: "arrow.clockwise", style: .secondary, size: .medium) {
+            GlowButton(title: String(localized: "common.retry"), icon: "arrow.clockwise", style: .secondary, size: .medium) {
                 Task { await viewModel.loadProfile() }
             }
         }
@@ -558,11 +558,11 @@ struct MyProfileView: View {
                     )
                     .neonGlow(color: .gmYellow, radius: 20)
 
-                Text("SEVIYE ATLADIN!")
+                Text("profile.levelUp.title")
                     .font(.title.weight(.black))
                     .foregroundColor(.gmTextPrimary)
 
-                Text("Seviye \(viewModel.newLevel)")
+                Text(String(format: String(localized: "profile.level"), viewModel.newLevel))
                     .font(.largeTitle.weight(.heavy))
                     .foregroundStyle(
                         LinearGradient(
@@ -576,7 +576,7 @@ struct MyProfileView: View {
                     .font(.title2.weight(.bold))
                     .foregroundColor(.gmCyan)
 
-                GlowButton(title: "Harika!", icon: "hand.thumbsup.fill", style: .primary, size: .large) {
+                GlowButton(title: String(localized: "profile.levelUp.awesome"), icon: "hand.thumbsup.fill", style: .primary, size: .large) {
                     viewModel.showLevelUp = false
                 }
                 .padding(.top, 16)
@@ -590,7 +590,7 @@ struct MyProfileView: View {
     @ToolbarContentBuilder
     private var toolbarContent: some ToolbarContent {
         ToolbarItem(placement: .principal) {
-            Text("Profilim")
+            Text("profile.myProfile")
                 .font(.headline.weight(.bold))
                 .foregroundColor(.gmTextPrimary)
         }

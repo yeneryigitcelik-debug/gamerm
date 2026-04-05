@@ -139,10 +139,10 @@ struct GamerProfileSetupView: View {
                 loadingOverlay
             }
         }
-        .alert("Hata", isPresented: $authViewModel.showError) {
-            Button("Tamam", role: .cancel) {}
+        .alert("common.error", isPresented: $authViewModel.showError) {
+            Button("common.ok", role: .cancel) {}
         } message: {
-            Text(authViewModel.errorMessage ?? "Bilinmeyen bir hata olustu.")
+            Text(authViewModel.errorMessage ?? String(localized: "common.unknownError"))
         }
     }
 
@@ -177,7 +177,7 @@ struct GamerProfileSetupView: View {
     private var progressBar: some View {
         VStack(spacing: 8) {
             HStack {
-                Text("Adim \(currentStep)/\(totalSteps)")
+                Text(String(format: String(localized: "setup.step"), currentStep, totalSteps))
                     .font(.caption.weight(.semibold))
                     .foregroundColor(.gmTextSecondary)
 
@@ -220,8 +220,8 @@ struct GamerProfileSetupView: View {
             VStack(spacing: 24) {
                 stepHeader(
                     icon: "gamecontroller.fill",
-                    title: "Platform Secimi",
-                    subtitle: "Hangi platformlarda oynuyorsun?"
+                    title: String(localized: "setup.platforms.title"),
+                    subtitle: String(localized: "setup.platforms.subtitle")
                 )
 
                 LazyVGrid(columns: [
@@ -299,13 +299,13 @@ struct GamerProfileSetupView: View {
             VStack(spacing: 20) {
                 stepHeader(
                     icon: "star.fill",
-                    title: "Favori Oyunlar",
-                    subtitle: "En sevdigin oyunlari sec (en az \(AppConstants.Profile.minFavoriteGames), en fazla \(AppConstants.Profile.maxFavoriteGames))"
+                    title: String(localized: "setup.games.title"),
+                    subtitle: String(format: String(localized: "setup.games.rangeSubtitle"), AppConstants.Profile.minFavoriteGames, AppConstants.Profile.maxFavoriteGames)
                 )
 
                 // Secim sayaci
                 HStack {
-                    Text("\(selectedGames.count)/\(AppConstants.Profile.maxFavoriteGames) secildi")
+                    Text(String(format: String(localized: "setup.games.selectedCount"), selectedGames.count, AppConstants.Profile.maxFavoriteGames))
                         .font(.caption.weight(.semibold))
                         .foregroundColor(
                             selectedGames.count >= AppConstants.Profile.minFavoriteGames
@@ -324,7 +324,7 @@ struct GamerProfileSetupView: View {
                     TextField(
                         "",
                         text: $gameSearchText,
-                        prompt: Text("Oyun ara...").foregroundColor(.gmTextTertiary)
+                        prompt: Text("setup.games.search").foregroundColor(.gmTextTertiary)
                     )
                     .foregroundColor(.gmTextPrimary)
                     .textInputAutocapitalization(.never)
@@ -462,8 +462,8 @@ struct GamerProfileSetupView: View {
             VStack(spacing: 24) {
                 stepHeader(
                     icon: "square.grid.3x3.fill",
-                    title: "Oyun Turleri",
-                    subtitle: "Sevdigin oyun turlerini sec"
+                    title: String(localized: "setup.genres.title"),
+                    subtitle: String(localized: "setup.genres.subtitle")
                 )
 
                 // Turler wrapping grid
@@ -526,8 +526,8 @@ struct GamerProfileSetupView: View {
             VStack(spacing: 24) {
                 stepHeader(
                     icon: "bolt.fill",
-                    title: "Oyun Tarzin",
-                    subtitle: "Seni en iyi tanimlayan oyun tarzini sec"
+                    title: String(localized: "setup.style.title"),
+                    subtitle: String(localized: "setup.style.subtitle")
                 )
 
                 VStack(spacing: 12) {
@@ -603,17 +603,17 @@ struct GamerProfileSetupView: View {
     private func styleDescription(for style: GamingStyle) -> String {
         switch style {
         case .competitive:
-            return "Siralamalarda yukselmeyi ve kazanmayi severim"
+            return String(localized: "setup.style.competitive.desc")
         case .casual:
-            return "Eglence icin oynarim, rahat bir ortam isterim"
+            return String(localized: "setup.style.casual.desc")
         case .mixed:
-            return "Hem ranked hem casual oynamaktan keyif alirim"
+            return String(localized: "setup.style.mixed.desc")
         case .contentCreator:
-            return "Yayincilik ve icerik uretimi benim isim"
+            return String(localized: "setup.style.contentCreator.desc")
         case .speedrunner:
-            return "Rekor kirma ve hiz odakli oynarim"
+            return String(localized: "setup.style.speedrunner.desc")
         case .collector:
-            return "Tum basarilari toplamak ve kesfetmek isterim"
+            return String(localized: "setup.style.collector.desc")
         }
     }
 
@@ -624,8 +624,8 @@ struct GamerProfileSetupView: View {
             VStack(spacing: 24) {
                 stepHeader(
                     icon: "chart.bar.fill",
-                    title: "Yetenek Seviyen",
-                    subtitle: "Kendini hangi seviyede goruyorsun?"
+                    title: String(localized: "setup.skill.title"),
+                    subtitle: String(localized: "setup.skill.subtitle")
                 )
 
                 VStack(spacing: 12) {
@@ -702,17 +702,17 @@ struct GamerProfileSetupView: View {
     private func skillDescription(for level: SkillLevel) -> String {
         switch level {
         case .noob:
-            return "Yeni basladim, ogreniyorum"
+            return String(localized: "setup.skill.noob.desc")
         case .casual:
-            return "Arada sirada oynarim"
+            return String(localized: "setup.skill.casual.desc")
         case .average:
-            return "Ortalama bir oyuncuyum"
+            return String(localized: "setup.skill.average.desc")
         case .aboveAverage:
-            return "Ortalamanin uzerindeyim"
+            return String(localized: "setup.skill.aboveAverage.desc")
         case .pro:
-            return "Profesyonel seviyede oynuyorum"
+            return String(localized: "setup.skill.pro.desc")
         case .esports:
-            return "Turnuva ve e-spor deneyimim var"
+            return String(localized: "setup.skill.esports.desc")
         }
     }
 
@@ -723,8 +723,8 @@ struct GamerProfileSetupView: View {
             VStack(spacing: 24) {
                 stepHeader(
                     icon: "magnifyingglass.circle.fill",
-                    title: "Ne Ariyorsun?",
-                    subtitle: "GamerMatch'te ne bulmak istiyorsun? (birden fazla secebilirsin)"
+                    title: String(localized: "setup.lookingFor.title"),
+                    subtitle: String(localized: "setup.lookingFor.subtitle")
                 )
 
                 LazyVGrid(columns: [
@@ -805,29 +805,29 @@ struct GamerProfileSetupView: View {
             VStack(spacing: 24) {
                 stepHeader(
                     icon: "link.circle.fill",
-                    title: "Hesap Baglama",
-                    subtitle: "Oyun hesaplarini bagla (opsiyonel, sonra da ekleyebilirsin)"
+                    title: String(localized: "setup.linking.title"),
+                    subtitle: String(localized: "setup.linking.subtitle")
                 )
 
                 VStack(spacing: 14) {
                     accountLinkField(
                         icon: "gamecontroller.fill",
                         platformName: "Steam ID",
-                        placeholder: "Steam Community ID",
+                        placeholder: String(localized: "setup.linking.steam.placeholder"),
                         text: $steamID
                     )
 
                     accountLinkField(
                         icon: "shield.fill",
                         platformName: "Riot ID",
-                        placeholder: "Kullanici#TAG",
+                        placeholder: String(localized: "setup.linking.riot.placeholder"),
                         text: $riotID
                     )
 
                     accountLinkField(
                         icon: "bubble.left.fill",
                         platformName: "Discord",
-                        placeholder: "kullaniciadi",
+                        placeholder: String(localized: "setup.linking.discord.placeholder"),
                         text: $discordTag
                     )
                 }
@@ -839,7 +839,7 @@ struct GamerProfileSetupView: View {
                         .font(.system(size: 14))
                         .foregroundColor(.gmCyan)
 
-                    Text("Hesap baglama opsiyoneldir. Profil ayarlarindan istedigin zaman ekleyebilirsin.")
+                    Text("setup.linking.optionalNote")
                         .font(.caption)
                         .foregroundColor(.gmTextTertiary)
                 }
@@ -900,7 +900,7 @@ struct GamerProfileSetupView: View {
             // Geri butonu
             if currentStep > 1 {
                 GlowButton(
-                    title: "Geri",
+                    title: String(localized: "common.back"),
                     icon: "chevron.left",
                     style: .secondary,
                     size: .medium
@@ -914,7 +914,7 @@ struct GamerProfileSetupView: View {
             // Ileri / Tamamla butonu
             if currentStep == totalSteps {
                 GlowButton(
-                    title: "Tamamla",
+                    title: String(localized: "setup.complete"),
                     icon: "checkmark.circle.fill",
                     style: .primary,
                     size: .large,
@@ -924,7 +924,7 @@ struct GamerProfileSetupView: View {
                 }
             } else {
                 GlowButton(
-                    title: "Ileri",
+                    title: String(localized: "common.next"),
                     icon: "chevron.right",
                     style: .primary,
                     size: .medium
@@ -978,7 +978,7 @@ struct GamerProfileSetupView: View {
                     .progressViewStyle(CircularProgressViewStyle(tint: .gmPurple))
                     .scaleEffect(1.5)
 
-                Text("Profilin olusturuluyor...")
+                Text("setup.creatingProfile")
                     .font(.subheadline)
                     .foregroundColor(.gmTextSecondary)
             }

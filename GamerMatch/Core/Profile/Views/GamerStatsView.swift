@@ -26,7 +26,7 @@ struct GamerStatsView: View {
                     emptyStateView
                 }
             }
-            .navigationTitle("Oyun Istatistikleri")
+            .navigationTitle("stats.gameStats")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -127,7 +127,7 @@ struct GamerStatsView: View {
                     Text("\(user.level)")
                         .font(.system(size: 36, weight: .black, design: .rounded))
                         .foregroundColor(.gmTextPrimary)
-                    Text("SEVIYE")
+                    Text("stats.levelCaps")
                         .font(.caption2.weight(.bold))
                         .foregroundColor(.gmTextTertiary)
                 }
@@ -145,7 +145,7 @@ struct GamerStatsView: View {
                 )
 
             // XP bilgisi
-            Text("\(user.xpPoints) XP")
+            Text(String(format: String(localized: "profile.xp"), user.xpPoints))
                 .font(.subheadline.weight(.semibold))
                 .foregroundColor(.gmTextSecondary)
         }
@@ -180,7 +180,7 @@ struct GamerStatsView: View {
             // Toplam oyun suresi
             statGridCard(
                 icon: "clock.fill",
-                label: "Toplam Oyun Suresi",
+                label: String(localized: "stats.totalPlaytime"),
                 value: totalPlayHours(games: user.gamerProfile.favoriteGames),
                 color: .gmPurple
             )
@@ -188,15 +188,15 @@ struct GamerStatsView: View {
             // Favori tur
             statGridCard(
                 icon: user.gamerProfile.favoriteGenres.first?.iconName ?? "gamecontroller",
-                label: "Favori Tur",
-                value: user.gamerProfile.favoriteGenres.first?.displayName ?? "Belirsiz",
+                label: String(localized: "stats.favoriteGenre"),
+                value: user.gamerProfile.favoriteGenres.first?.displayName ?? String(localized: "stats.unknown"),
                 color: .gmPink
             )
 
             // En cok oynanan
             statGridCard(
                 icon: "flame.fill",
-                label: "En Cok Oynanan",
+                label: String(localized: "stats.mostPlayed"),
                 value: mostPlayedGame(games: user.gamerProfile.favoriteGames),
                 color: .gmOrange
             )
@@ -204,15 +204,15 @@ struct GamerStatsView: View {
             // Ana platform
             statGridCard(
                 icon: user.gamerProfile.platforms.first?.iconName ?? "desktopcomputer",
-                label: "Platform",
-                value: user.gamerProfile.platforms.first?.displayName ?? "Belirsiz",
+                label: String(localized: "stats.platform"),
+                value: user.gamerProfile.platforms.first?.displayName ?? String(localized: "stats.unknown"),
                 color: .gmCyan
             )
 
             // Oyun tarzi
             statGridCard(
                 icon: user.gamerProfile.gamingStyle.iconName,
-                label: "Tarz",
+                label: String(localized: "stats.style"),
                 value: user.gamerProfile.gamingStyle.displayName,
                 color: .gmGreen
             )
@@ -220,7 +220,7 @@ struct GamerStatsView: View {
             // Yetenek seviyesi
             statGridCard(
                 icon: user.gamerProfile.skillLevel.iconName,
-                label: "Seviye",
+                label: String(localized: "stats.skillLevel"),
                 value: user.gamerProfile.skillLevel.displayName,
                 color: .gmYellow
             )
@@ -265,13 +265,13 @@ struct GamerStatsView: View {
                 Image(systemName: "chart.pie.fill")
                     .font(.subheadline.weight(.semibold))
                     .foregroundColor(.gmPurple)
-                Text("Tur Dagilimi")
+                Text("stats.genreBreakdown")
                     .font(.subheadline.weight(.bold))
                     .foregroundColor(.gmTextPrimary)
             }
 
             if profile.favoriteGenres.isEmpty {
-                Text("Henuz favori tur eklenmedi")
+                Text("stats.noGenres")
                     .font(.subheadline)
                     .foregroundColor(.gmTextTertiary)
             } else {
@@ -343,7 +343,7 @@ struct GamerStatsView: View {
                     .font(.headline.weight(.semibold))
                     .foregroundColor(color)
 
-                Text("\(name) Istatistikleri")
+                Text(String(format: String(localized: "stats.platformStats"), name))
                     .font(.subheadline.weight(.bold))
                     .foregroundColor(.gmTextPrimary)
 
@@ -354,7 +354,7 @@ struct GamerStatsView: View {
                     Circle()
                         .fill(Color.gmGreen)
                         .frame(width: 6, height: 6)
-                    Text("Bagli")
+                    Text("stats.connected")
                         .font(.caption2.weight(.semibold))
                         .foregroundColor(.gmGreen)
                 }
@@ -404,17 +404,17 @@ struct GamerStatsView: View {
                 .font(.largeTitle)
                 .foregroundColor(.gmPurple.opacity(0.6))
 
-            Text("Hesaplarini Bagla")
+            Text("stats.connectAccounts.title")
                 .font(.headline.weight(.bold))
                 .foregroundColor(.gmTextPrimary)
 
-            Text("Steam veya Riot hesabini baglayarak detayli istatistiklerini gor.")
+            Text("stats.connectAccounts.message")
                 .font(.subheadline)
                 .foregroundColor(.gmTextSecondary)
                 .multilineTextAlignment(.center)
 
             GlowButton(
-                title: "Hesap Bagla",
+                title: String(localized: "stats.connectAccount"),
                 icon: "link",
                 style: .secondary,
                 size: .medium
@@ -435,7 +435,7 @@ struct GamerStatsView: View {
             ProgressView()
                 .progressViewStyle(CircularProgressViewStyle(tint: .gmPurple))
                 .scaleEffect(1.5)
-            Text("Istatistikler yukleniyor...")
+            Text("stats.loading")
                 .font(.subheadline)
                 .foregroundColor(.gmTextSecondary)
         }
@@ -447,7 +447,7 @@ struct GamerStatsView: View {
             Image(systemName: "chart.bar.xaxis")
                 .font(.system(size: 48))
                 .foregroundColor(.gmTextTertiary)
-            Text("Istatistikler yuklenemedi")
+            Text("stats.loadFailed")
                 .font(.headline)
                 .foregroundColor(.gmTextSecondary)
         }
@@ -459,34 +459,34 @@ struct GamerStatsView: View {
     private func totalPlayHours(games: [Game]) -> String {
         let total = games.compactMap { $0.hoursPlayed }.reduce(0, +)
         if total >= 1000 {
-            return String(format: "%.1fK saat", Double(total) / 1000.0)
+            return String(format: String(localized: "stats.hoursK"), Double(total) / 1000.0)
         }
-        return "\(total) saat"
+        return String(format: String(localized: "stats.hours"), total)
     }
 
     /// En cok oynanan oyun
     private func mostPlayedGame(games: [Game]) -> String {
         let sorted = games.sorted { ($0.hoursPlayed ?? 0) > ($1.hoursPlayed ?? 0) }
-        return sorted.first?.name ?? "Belirsiz"
+        return sorted.first?.name ?? String(localized: "stats.unknown")
     }
 
     /// Ornek Steam istatistikleri
     private var steamStats: [(String, String, String)] {
         [
-            ("Toplam Oyun", "247", "gamecontroller"),
-            ("Toplam Saat", "3,847", "clock"),
-            ("Son 2 Hafta", "42 saat", "calendar"),
-            ("Basarim", "%78", "trophy")
+            (String(localized: "stats.steam.totalGames"), "247", "gamecontroller"),
+            (String(localized: "stats.steam.totalHours"), "3,847", "clock"),
+            (String(localized: "stats.steam.lastTwoWeeks"), String(format: String(localized: "stats.hours"), 42), "calendar"),
+            (String(localized: "stats.steam.achievements"), "78%", "trophy")
         ]
     }
 
     /// Ornek Riot istatistikleri
     private var riotStats: [(String, String, String)] {
         [
-            ("Rank", "Diamond 2", "trophy.fill"),
-            ("Win Rate", "%54", "chart.line.uptrend.xyaxis"),
-            ("Toplam Mac", "1,247", "gamecontroller"),
-            ("Ana Rol", "Duelist", "flame.fill")
+            (String(localized: "stats.riot.rank"), "Diamond 2", "trophy.fill"),
+            (String(localized: "stats.riot.winRate"), "54%", "chart.line.uptrend.xyaxis"),
+            (String(localized: "stats.riot.totalMatches"), "1,247", "gamecontroller"),
+            (String(localized: "stats.riot.mainRole"), "Duelist", "flame.fill")
         ]
     }
 }

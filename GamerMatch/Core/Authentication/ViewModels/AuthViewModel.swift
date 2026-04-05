@@ -100,7 +100,7 @@ class AuthViewModel: ObservableObject {
     ///   - password: Kullanicinin sifresi
     func signIn(email: String, password: String) async {
         guard !email.isEmpty, !password.isEmpty else {
-            showErrorMessage("Lutfen tum alanlari doldurun.")
+            showErrorMessage(String(localized: "auth.error.emptyFields"))
             return
         }
 
@@ -134,12 +134,12 @@ class AuthViewModel: ObservableObject {
         gender: Gender
     ) async {
         guard !email.isEmpty, !password.isEmpty, !displayName.isEmpty else {
-            showErrorMessage("Lutfen tum zorunlu alanlari doldurun.")
+            showErrorMessage(String(localized: "auth.error.emptyFields"))
             return
         }
 
         guard age >= AppConstants.App.minAge else {
-            showErrorMessage("Uygulamayi kullanmak icin en az \(AppConstants.App.minAge) yasinda olmalisiniz.")
+            showErrorMessage(String(format: String(localized: "auth.error.minAge"), AppConstants.App.minAge))
             return
         }
 
@@ -205,14 +205,14 @@ class AuthViewModel: ObservableObject {
     /// - Parameter email: Sifre sifirlama baglantisinin gonderilecegi e-posta
     func resetPassword(email: String) async {
         guard !email.isEmpty else {
-            showErrorMessage("Lutfen e-posta adresinizi girin.")
+            showErrorMessage(String(localized: "auth.error.emailRequired"))
             return
         }
 
         isLoading = true
         do {
             try await authService.resetPassword(email: email)
-            showErrorMessage("Sifre sifirlama baglantisi e-posta adresinize gonderildi.")
+            showErrorMessage(String(localized: "auth.resetPassword.sentMessage"))
         } catch {
             showErrorMessage(error.localizedDescription)
         }

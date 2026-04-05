@@ -38,7 +38,7 @@ struct LFGBoardView: View {
                 .padding(.trailing, 20)
                 .padding(.bottom, 20)
         }
-        .navigationTitle("Takim Bul")
+        .navigationTitle("lfg.title")
         .navigationBarTitleDisplayMode(.large)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -46,7 +46,7 @@ struct LFGBoardView: View {
                     Button {
                         Task { await viewModel.clearFilters() }
                     } label: {
-                        Text("Temizle")
+                        Text("common.clear")
                             .font(.subheadline.weight(.medium))
                             .foregroundColor(.gmPurple)
                     }
@@ -56,8 +56,8 @@ struct LFGBoardView: View {
         .sheet(isPresented: $viewModel.showCreatePost) {
             CreateLFGPostSheet(viewModel: viewModel, currentUserID: currentUserID)
         }
-        .alert("Hata", isPresented: .constant(viewModel.errorMessage != nil)) {
-            Button("Tamam") { viewModel.errorMessage = nil }
+        .alert("common.error", isPresented: .constant(viewModel.errorMessage != nil)) {
+            Button("common.ok") { viewModel.errorMessage = nil }
         } message: {
             Text(viewModel.errorMessage ?? "")
         }
@@ -73,7 +73,7 @@ struct LFGBoardView: View {
             HStack(spacing: 10) {
                 // Oyun filtresi
                 filterChip(
-                    title: viewModel.selectedGame?.name ?? "Oyun",
+                    title: viewModel.selectedGame?.name ?? String(localized: "lfg.filter.game"),
                     icon: "gamecontroller.fill",
                     isActive: viewModel.selectedGame != nil
                 ) {
@@ -84,7 +84,7 @@ struct LFGBoardView: View {
 
                 // Platform filtresi
                 Menu {
-                    Button("Tumunu Goster") {
+                    Button("common.seeAll") {
                         viewModel.selectedPlatform = nil
                         Task { await viewModel.loadLFGPosts() }
                     }
@@ -98,7 +98,7 @@ struct LFGBoardView: View {
                     }
                 } label: {
                     filterChipLabel(
-                        title: viewModel.selectedPlatform?.displayName ?? "Platform",
+                        title: viewModel.selectedPlatform?.displayName ?? String(localized: "lfg.filter.platform"),
                         icon: viewModel.selectedPlatform?.iconName ?? "display",
                         isActive: viewModel.selectedPlatform != nil
                     )
@@ -106,7 +106,7 @@ struct LFGBoardView: View {
 
                 // Zaman filtresi
                 Menu {
-                    Button("Tumunu Goster") {
+                    Button("common.seeAll") {
                         viewModel.selectedTimeSlot = nil
                         Task { await viewModel.loadLFGPosts() }
                     }
@@ -120,7 +120,7 @@ struct LFGBoardView: View {
                     }
                 } label: {
                     filterChipLabel(
-                        title: viewModel.selectedTimeSlot?.displayName.components(separatedBy: " ").first ?? "Zaman",
+                        title: viewModel.selectedTimeSlot?.displayName.components(separatedBy: " ").first ?? String(localized: "lfg.filter.time"),
                         icon: viewModel.selectedTimeSlot?.iconName ?? "clock.fill",
                         isActive: viewModel.selectedTimeSlot != nil
                     )
@@ -228,7 +228,7 @@ struct LFGBoardView: View {
             HStack(spacing: 8) {
                 AvatarView(imageURL: nil, size: 28, isOnline: true)
 
-                Text(post.authorID == currentUserID ? "Sen" : "Oyuncu")
+                Text(LocalizedStringKey(post.authorID == currentUserID ? "lfg.author.you" : "lfg.author.player"))
                     .font(.caption.weight(.medium))
                     .foregroundColor(.gmTextSecondary)
 
@@ -260,7 +260,7 @@ struct LFGBoardView: View {
                     HStack(spacing: 4) {
                         Image(systemName: "person.2.fill")
                             .font(.system(size: 11))
-                        Text("\(post.slotsDisplayString) Oyuncu")
+                        Text(String(format: String(localized: "lfg.slots.label"), post.slotsDisplayString))
                             .font(.caption.weight(.semibold))
                     }
                     .foregroundColor(post.isFull ? .gmRed : .gmTextPrimary)
@@ -311,7 +311,7 @@ struct LFGBoardView: View {
                 Button(role: .destructive) {
                     Task { await viewModel.deletePost(post) }
                 } label: {
-                    Label("Gonderiyi Sil", systemImage: "trash.fill")
+                    Label("lfg.deletePost", systemImage: "trash.fill")
                 }
             }
         }
@@ -329,10 +329,10 @@ struct LFGBoardView: View {
                     Image(systemName: isSoon ? "bolt.fill" : "clock.fill")
                         .font(.system(size: 10))
                     if isSoon {
-                        Text("Yakinda")
+                        Text("lfg.time.soon")
                             .font(.caption2.weight(.bold))
                     } else if isToday {
-                        Text("Bugun \(scheduledTime.timeString)")
+                        Text(String(format: String(localized: "lfg.time.today"), scheduledTime.timeString))
                             .font(.caption2.weight(.semibold))
                     } else {
                         Text(scheduledTime.dateString)
@@ -348,7 +348,7 @@ struct LFGBoardView: View {
                 HStack(spacing: 4) {
                     Image(systemName: "bolt.fill")
                         .font(.system(size: 10))
-                    Text("Simdi")
+                    Text("lfg.time.now")
                         .font(.caption2.weight(.bold))
                 }
                 .foregroundColor(.gmGreen)
@@ -370,7 +370,7 @@ struct LFGBoardView: View {
 
         if isAuthor {
             // Yazar ise kucuk etiket goster
-            Text("Senin")
+            Text("lfg.action.yours")
                 .font(.caption2.weight(.bold))
                 .foregroundColor(.gmPurple)
                 .padding(.horizontal, 12)
@@ -391,7 +391,7 @@ struct LFGBoardView: View {
                         Image(systemName: "xmark")
                             .font(.system(size: 10, weight: .bold))
                     }
-                    Text("Ayril")
+                    Text("lfg.action.leave")
                         .font(.caption.weight(.bold))
                 }
                 .foregroundColor(.gmRed)
@@ -419,7 +419,7 @@ struct LFGBoardView: View {
                         Image(systemName: "person.badge.plus")
                             .font(.system(size: 10, weight: .bold))
                     }
-                    Text("Katil")
+                    Text("lfg.action.join")
                         .font(.caption.weight(.bold))
                 }
                 .foregroundColor(.white)
@@ -471,7 +471,7 @@ struct LFGBoardView: View {
             ProgressView()
                 .progressViewStyle(CircularProgressViewStyle(tint: .gmPurple))
                 .scaleEffect(1.2)
-            Text("Gonderiler yukleniyor...")
+            Text("lfg.loading")
                 .font(.subheadline)
                 .foregroundColor(.gmTextSecondary)
             Spacer()
@@ -488,18 +488,18 @@ struct LFGBoardView: View {
                 .font(.system(size: 48))
                 .foregroundColor(.gmPurple.opacity(0.5))
 
-            Text("Henuz post yok")
+            Text("lfg.empty.title")
                 .font(.title3.weight(.bold))
                 .foregroundColor(.white)
 
-            Text("Ilk sen olustur! Takim arkadaslarini bulmak icin yeni bir gonderi paylas.")
+            Text("lfg.empty.message")
                 .font(.subheadline)
                 .foregroundColor(.gmTextSecondary)
                 .multilineTextAlignment(.center)
                 .padding(.horizontal, 40)
 
             GlowButton(
-                title: "Gonderi Olustur",
+                title: String(localized: "lfg.create"),
                 icon: "plus.circle.fill",
                 style: .primary,
                 size: .medium
@@ -543,13 +543,13 @@ struct CreateLFGPostSheet: View {
                 ScrollView {
                     VStack(spacing: 20) {
                         // Oyun secimi
-                        formSection(title: "Oyun") {
+                        formSection(title: "lfg.form.game") {
                             GameBadgeView(game: selectedGame)
                         }
 
                         // Platform secimi
-                        formSection(title: "Platform") {
-                            Picker("Platform", selection: $selectedPlatform) {
+                        formSection(title: "lfg.form.platform") {
+                            Picker("lfg.form.platform", selection: $selectedPlatform) {
                                 ForEach(GamingPlatform.allCases, id: \.self) { platform in
                                     Label(platform.displayName, systemImage: platform.iconName)
                                         .tag(platform)
@@ -560,20 +560,20 @@ struct CreateLFGPostSheet: View {
                         }
 
                         // Baslik
-                        formSection(title: "Baslik") {
-                            TextField("Ornegin: Ranked 5 Kisi Araniyor", text: $title)
+                        formSection(title: "lfg.form.title") {
+                            TextField("lfg.form.title.placeholder", text: $title)
                                 .textFieldStyle(GamingTextFieldStyle())
                         }
 
                         // Aciklama
-                        formSection(title: "Aciklama") {
-                            TextField("Detaylar, kurallar, beklentiler...", text: $description, axis: .vertical)
+                        formSection(title: "lfg.form.description") {
+                            TextField("lfg.form.description.placeholder", text: $description, axis: .vertical)
                                 .lineLimit(3...6)
                                 .textFieldStyle(GamingTextFieldStyle())
                         }
 
                         // Oyuncu sayisi
-                        formSection(title: "Oyuncu Sayisi") {
+                        formSection(title: "lfg.form.playerCount") {
                             HStack(spacing: 16) {
                                 ForEach([2, 3, 4, 5, 6, 10], id: \.self) { count in
                                     Button {
@@ -599,15 +599,15 @@ struct CreateLFGPostSheet: View {
                         }
 
                         // Planlanan zaman
-                        formSection(title: "Zaman") {
+                        formSection(title: "lfg.form.time") {
                             VStack(spacing: 12) {
-                                Toggle("Belirli bir saat planla", isOn: $hasScheduledTime)
+                                Toggle("lfg.form.scheduleToggle", isOn: $hasScheduledTime)
                                     .tint(.gmPurple)
                                     .foregroundColor(.gmTextSecondary)
 
                                 if hasScheduledTime {
                                     DatePicker(
-                                        "Tarih ve Saat",
+                                        "lfg.form.dateTime",
                                         selection: $scheduledDate,
                                         in: Date()...,
                                         displayedComponents: [.date, .hourAndMinute]
@@ -620,14 +620,14 @@ struct CreateLFGPostSheet: View {
                         }
 
                         // Rank gereksinimi
-                        formSection(title: "Rank Gereksinimi (Opsiyonel)") {
-                            TextField("Ornegin: Diamond+, Gold 3", text: $rankRequirement)
+                        formSection(title: "lfg.form.rankRequirement") {
+                            TextField("lfg.form.rankRequirement.placeholder", text: $rankRequirement)
                                 .textFieldStyle(GamingTextFieldStyle())
                         }
 
                         // Olustur butonu
                         GlowButton(
-                            title: "Gonderi Olustur",
+                            title: String(localized: "lfg.create"),
                             icon: "paperplane.fill",
                             style: .primary,
                             size: .large,
@@ -652,11 +652,11 @@ struct CreateLFGPostSheet: View {
                     .padding(20)
                 }
             }
-            .navigationTitle("Yeni Gonderi")
+            .navigationTitle("lfg.post.title")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Iptal") { dismiss() }
+                    Button("common.cancel") { dismiss() }
                         .foregroundColor(.gmTextSecondary)
                 }
             }
@@ -668,7 +668,7 @@ struct CreateLFGPostSheet: View {
     // MARK: - Form bolumu sablonu
 
     private func formSection<Content: View>(
-        title: String,
+        title: LocalizedStringKey,
         @ViewBuilder content: () -> Content
     ) -> some View {
         VStack(alignment: .leading, spacing: 8) {

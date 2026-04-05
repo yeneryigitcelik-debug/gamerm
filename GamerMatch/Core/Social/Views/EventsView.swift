@@ -126,7 +126,7 @@ class EventViewModel: ObservableObject {
     /// Etkinlige katilir
     func joinEvent(_ event: GamingEvent) async {
         guard let userID = FirebaseManager.shared.currentUserID else {
-            errorMessage = "Katilmak icin giris yapin."
+            errorMessage = String(localized: "events.error.joinSignIn")
             return
         }
 
@@ -135,7 +135,7 @@ class EventViewModel: ObservableObject {
 
         do {
             try await eventService.joinEvent(eventID: event.id, userID: userID)
-            successMessage = "\(event.title) etkinligine katildiniz!"
+            successMessage = String(format: String(localized: "events.success.joined"), event.title)
             await loadEvents()
         } catch {
             errorMessage = error.localizedDescription
@@ -147,7 +147,7 @@ class EventViewModel: ObservableObject {
     /// Etkinlikten ayrilir
     func leaveEvent(_ event: GamingEvent) async {
         guard let userID = FirebaseManager.shared.currentUserID else {
-            errorMessage = "Ayrilmak icin giris yapin."
+            errorMessage = String(localized: "events.error.leaveSignIn")
             return
         }
 
@@ -156,7 +156,7 @@ class EventViewModel: ObservableObject {
 
         do {
             try await eventService.leaveEvent(eventID: event.id, userID: userID)
-            successMessage = "\(event.title) etkinliginden ayrildiniz."
+            successMessage = String(format: String(localized: "events.success.left"), event.title)
             await loadEvents()
         } catch {
             errorMessage = error.localizedDescription
@@ -171,7 +171,7 @@ class EventViewModel: ObservableObject {
 
         do {
             try await eventService.cancelEvent(eventID: event.id, hostID: userID)
-            successMessage = "\(event.title) etkinligi iptal edildi."
+            successMessage = String(format: String(localized: "events.success.cancelled"), event.title)
             await loadEvents()
         } catch {
             errorMessage = error.localizedDescription
@@ -184,7 +184,7 @@ class EventViewModel: ObservableObject {
 
         do {
             try await eventService.setReminder(eventID: event.id, userID: userID)
-            successMessage = "Hatirlatma kuruldu!"
+            successMessage = String(localized: "events.success.reminderSet")
         } catch {
             errorMessage = error.localizedDescription
         }
@@ -209,7 +209,7 @@ class EventViewModel: ObservableObject {
         rules: String?
     ) async {
         guard let userID = FirebaseManager.shared.currentUserID else {
-            errorMessage = "Etkinlik olusturmak icin giris yapin."
+            errorMessage = String(localized: "events.error.createSignIn")
             return
         }
 
@@ -244,7 +244,7 @@ class EventViewModel: ObservableObject {
         do {
             try await eventService.createEvent(event)
             showCreateEvent = false
-            successMessage = "Etkinlik olusturuldu!"
+            successMessage = String(localized: "events.success.created")
             await loadEvents()
         } catch {
             errorMessage = error.localizedDescription
@@ -305,7 +305,7 @@ struct EventsView: View {
             // FAB — Yeni etkinlik olustur
             createEventFAB
         }
-        .navigationTitle("Etkinlikler")
+        .navigationTitle("events.title")
         .navigationBarTitleDisplayMode(.large)
         .task {
             await viewModel.loadEvents()
@@ -316,11 +316,11 @@ struct EventsView: View {
         .sheet(item: $viewModel.selectedEvent) { event in
             EventDetailSheet(event: event, viewModel: viewModel)
         }
-        .alert("Hata", isPresented: .init(
+        .alert("common.error", isPresented: .init(
             get: { viewModel.errorMessage != nil },
             set: { if !$0 { viewModel.errorMessage = nil } }
         )) {
-            Button("Tamam", role: .cancel) {}
+            Button("common.ok", role: .cancel) {}
         } message: {
             Text(viewModel.errorMessage ?? "")
         }
@@ -330,14 +330,14 @@ struct EventsView: View {
 
     private var tabSelector: some View {
         HStack(spacing: 0) {
-            ForEach(Array(["Yaklasan", "Etkinliklerim", "Gecmis"].enumerated()), id: \.offset) { index, title in
+            ForEach(Array(["events.tab.upcoming", "events.tab.joined", "events.tab.past"].enumerated()), id: \.offset) { index, title in
                 Button {
                     withAnimation(.easeInOut(duration: 0.25)) {
                         viewModel.selectedTab = index
                     }
                 } label: {
                     VStack(spacing: 8) {
-                        Text(title)
+                        Text(LocalizedStringKey(title))
                             .font(.subheadline.weight(viewModel.selectedTab == index ? .bold : .medium))
                             .foregroundColor(viewModel.selectedTab == index ? .white : .gmTextTertiary)
 
@@ -361,7 +361,7 @@ struct EventsView: View {
             HStack(spacing: 8) {
                 // Tumu cipi
                 filterChip(
-                    title: "Tumu",
+                    title: String(localized: "common.all"),
                     icon: "square.grid.2x2.fill",
                     color: .gmPurple,
                     isSelected: viewModel.selectedEventType == nil
@@ -426,8 +426,8 @@ struct EventsView: View {
             } else if viewModel.filteredUpcomingEvents.isEmpty {
                 emptyStateView(
                     icon: "calendar.badge.clock",
-                    title: "Yaklasan Etkinlik Yok",
-                    subtitle: "Henuz yaklasan bir etkinlik bulunmuyor.\nYeni bir etkinlik olusturmaya ne dersin?"
+                    title: "events.empty.upcoming.title",
+                    subtitle: "events.empty.upcoming.message"
                 )
             } else {
                 ForEach(viewModel.filteredUpcomingEvents) { event in
@@ -449,8 +449,8 @@ struct EventsView: View {
             } else if viewModel.filteredMyEvents.isEmpty {
                 emptyStateView(
                     icon: "person.badge.clock",
-                    title: "Katildigin Etkinlik Yok",
-                    subtitle: "Henuz bir etkinlige katilmadiniz.\nYaklasan etkinliklere goz atin!"
+                    title: "events.empty.joined.title",
+                    subtitle: "events.empty.joined.message"
                 )
             } else {
                 ForEach(viewModel.filteredMyEvents) { event in
@@ -472,8 +472,8 @@ struct EventsView: View {
             } else if viewModel.filteredPastEvents.isEmpty {
                 emptyStateView(
                     icon: "clock.arrow.circlepath",
-                    title: "Gecmis Etkinlik Yok",
-                    subtitle: "Henuz tamamlanmis bir etkinlik bulunmuyor."
+                    title: "events.empty.past.title",
+                    subtitle: "events.empty.past.message"
                 )
             } else {
                 ForEach(viewModel.filteredPastEvents) { event in
@@ -643,11 +643,11 @@ struct EventsView: View {
                     Spacer()
 
                     if event.isFull {
-                        Text("Dolu")
+                        Text("events.full")
                             .font(.caption2.weight(.bold))
                             .foregroundColor(.gmRed)
                     } else {
-                        Text("\(event.availableSlots) yer kaldi")
+                        Text(String(format: String(localized: "events.slotsLeft"), event.availableSlots))
                             .font(.caption2.weight(.medium))
                             .foregroundColor(.gmGreen)
                     }
@@ -699,7 +699,7 @@ struct EventsView: View {
         if isHost {
             // Ev sahibi — yonetim butonu
             HStack(spacing: 8) {
-                Label("Senin Etkinligin", systemImage: "crown.fill")
+                Label("events.yourEvent", systemImage: "crown.fill")
                     .font(.caption.weight(.bold))
                     .foregroundColor(.gmYellow)
             }
@@ -725,7 +725,7 @@ struct EventsView: View {
                         Image(systemName: "xmark.circle.fill")
                             .font(.system(size: 12, weight: .semibold))
                     }
-                    Text("Ayril")
+                    Text("events.leave")
                         .font(.subheadline.weight(.bold))
                 }
                 .foregroundColor(.gmRed)
@@ -744,7 +744,7 @@ struct EventsView: View {
             HStack(spacing: 6) {
                 Image(systemName: "nosign")
                     .font(.system(size: 12, weight: .semibold))
-                Text("Dolu")
+                Text("events.full")
                     .font(.subheadline.weight(.bold))
             }
             .foregroundColor(.gmTextTertiary)
@@ -766,7 +766,7 @@ struct EventsView: View {
                         Image(systemName: "plus.circle.fill")
                             .font(.system(size: 12, weight: .semibold))
                     }
-                    Text("Katil")
+                    Text("events.join")
                         .font(.subheadline.weight(.bold))
                 }
                 .foregroundColor(.white)
@@ -811,7 +811,7 @@ struct EventsView: View {
 
     // MARK: - Bos Durum Gorunumu
 
-    private func emptyStateView(icon: String, title: String, subtitle: String) -> some View {
+    private func emptyStateView(icon: String, title: LocalizedStringKey, subtitle: LocalizedStringKey) -> some View {
         VStack(spacing: 16) {
             ZStack {
                 Circle()
@@ -851,7 +851,7 @@ struct EventsView: View {
                 .tint(.gmPurple)
                 .scaleEffect(1.2)
 
-            Text("Etkinlikler yukleniyor...")
+            Text("loading.events")
                 .font(.subheadline)
                 .foregroundColor(.gmTextSecondary)
         }
@@ -921,45 +921,45 @@ struct EventDetailSheet: View {
 
                         // Bilgi satirlari
                         VStack(spacing: 14) {
-                            detailRow(icon: "calendar", title: "Tarih", value: event.formattedStartDate)
+                            detailRow(icon: "calendar", title: "events.detail.when", value: event.formattedStartDate)
 
                             if let game = event.game {
-                                detailRow(icon: game.genre.iconName, title: "Oyun", value: game.name)
+                                detailRow(icon: game.genre.iconName, title: "events.detail.game", value: game.name)
                             }
 
                             if let platform = event.platform {
-                                detailRow(icon: platform.iconName, title: "Platform", value: platform.displayName)
+                                detailRow(icon: platform.iconName, title: "events.detail.platform", value: platform.displayName)
                             }
 
-                            detailRow(icon: "person.2.fill", title: "Katilimci", value: "\(event.currentParticipants)/\(event.maxParticipants)")
+                            detailRow(icon: "person.2.fill", title: "events.detail.participants", value: "\(event.currentParticipants)/\(event.maxParticipants)")
 
                             if let teamSize = event.teamSize {
-                                detailRow(icon: "person.3.fill", title: "Takim Boyutu", value: "\(teamSize)v\(teamSize)")
+                                detailRow(icon: "person.3.fill", title: "events.detail.teamSize", value: "\(teamSize)v\(teamSize)")
                             }
 
                             if let prize = event.prizeDescription {
-                                detailRow(icon: "gift.fill", title: "Odul", value: prize)
+                                detailRow(icon: "gift.fill", title: "events.detail.prize", value: prize)
                             }
 
                             if let rank = event.rankRequirement {
-                                detailRow(icon: "star.fill", title: "Rank Gereksinimi", value: rank)
+                                detailRow(icon: "star.fill", title: "events.detail.rankRequirement", value: rank)
                             }
 
                             if let fee = event.entryFee {
-                                detailRow(icon: "xp.badge", title: "Giris Ucreti", value: "\(fee) XP")
+                                detailRow(icon: "xp.badge", title: "events.detail.entryFee", value: "\(fee) XP")
                             }
 
                             if event.isRecurring, let schedule = event.recurringSchedule {
-                                detailRow(icon: "arrow.clockwise", title: "Tekrarlayan", value: schedule)
+                                detailRow(icon: "arrow.clockwise", title: "events.detail.recurring", value: schedule)
                             }
 
-                            detailRow(icon: "person.fill", title: "Duzenleyen", value: event.hostName)
+                            detailRow(icon: "person.fill", title: "events.detail.host", value: event.hostName)
                         }
 
                         // Kurallar (varsa)
                         if let rules = event.rules {
                             VStack(alignment: .leading, spacing: 8) {
-                                Text("Kurallar")
+                                Text("events.detail.rules")
                                     .font(.headline.weight(.bold))
                                     .foregroundColor(.white)
 
@@ -984,7 +984,7 @@ struct EventDetailSheet: View {
                                         dismiss()
                                     }
                                 } label: {
-                                    Label("Etkinligi Iptal Et", systemImage: "trash.fill")
+                                    Label("events.cancel", systemImage: "trash.fill")
                                         .font(.subheadline.weight(.bold))
                                         .foregroundColor(.gmRed)
                                         .frame(maxWidth: .infinity)
@@ -1003,7 +1003,7 @@ struct EventDetailSheet: View {
                                         dismiss()
                                     }
                                 } label: {
-                                    Label("Etkinlikten Ayril", systemImage: "xmark.circle.fill")
+                                    Label("events.leaveEvent", systemImage: "xmark.circle.fill")
                                         .font(.subheadline.weight(.bold))
                                         .foregroundColor(.gmRed)
                                         .frame(maxWidth: .infinity)
@@ -1022,7 +1022,7 @@ struct EventDetailSheet: View {
                                         dismiss()
                                     }
                                 } label: {
-                                    Label("Katil", systemImage: "plus.circle.fill")
+                                    Label("events.join", systemImage: "plus.circle.fill")
                                         .font(.subheadline.weight(.bold))
                                         .foregroundColor(.white)
                                         .frame(maxWidth: .infinity)
@@ -1043,7 +1043,7 @@ struct EventDetailSheet: View {
                                 Button {
                                     Task { await viewModel.setReminder(event) }
                                 } label: {
-                                    Label("Hatirlatma Kur", systemImage: "bell.fill")
+                                    Label("events.setReminder", systemImage: "bell.fill")
                                         .font(.subheadline.weight(.bold))
                                         .foregroundColor(.gmCyan)
                                         .frame(maxWidth: .infinity)
@@ -1062,11 +1062,11 @@ struct EventDetailSheet: View {
                     .padding(16)
                 }
             }
-            .navigationTitle("Etkinlik Detayi")
+            .navigationTitle("events.detail.title")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Kapat") { dismiss() }
+                    Button("common.close") { dismiss() }
                         .foregroundColor(.gmPurple)
                 }
             }
@@ -1074,7 +1074,7 @@ struct EventDetailSheet: View {
         .presentationDragIndicator(.visible)
     }
 
-    private func detailRow(icon: String, title: String, value: String) -> some View {
+    private func detailRow(icon: String, title: LocalizedStringKey, value: String) -> some View {
         HStack(spacing: 12) {
             Image(systemName: icon)
                 .font(.system(size: 14, weight: .semibold))
@@ -1139,7 +1139,7 @@ struct CreateEventSheet: View {
                     VStack(spacing: 20) {
                         // Etkinlik turu secimi
                         VStack(alignment: .leading, spacing: 10) {
-                            sectionLabel("Etkinlik Turu")
+                            sectionLabel("events.form.type")
 
                             ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 8) {
@@ -1166,22 +1166,22 @@ struct CreateEventSheet: View {
 
                         // Baslik
                         VStack(alignment: .leading, spacing: 8) {
-                            sectionLabel("Baslik")
-                            TextField("Etkinlik basligi", text: $title)
+                            sectionLabel("events.form.name")
+                            TextField("events.form.name.placeholder", text: $title)
                                 .textFieldStyle(GamingTextFieldStyle())
                         }
 
                         // Aciklama
                         VStack(alignment: .leading, spacing: 8) {
-                            sectionLabel("Aciklama")
-                            TextField("Etkinlik hakkinda bilgi", text: $description, axis: .vertical)
+                            sectionLabel("events.form.description")
+                            TextField("events.form.description.placeholder", text: $description, axis: .vertical)
                                 .lineLimit(3...6)
                                 .textFieldStyle(GamingTextFieldStyle())
                         }
 
                         // Oyun secimi
                         VStack(alignment: .leading, spacing: 8) {
-                            sectionLabel("Oyun (Opsiyonel)")
+                            sectionLabel("events.form.gameOptional")
 
                             Button {
                                 showGamePicker = true
@@ -1189,7 +1189,7 @@ struct CreateEventSheet: View {
                                 HStack {
                                     Image(systemName: selectedGame != nil ? selectedGame!.genre.iconName : "gamecontroller")
                                         .font(.system(size: 14))
-                                    Text(selectedGame?.name ?? "Oyun Sec")
+                                    Text(selectedGame?.name ?? String(localized: "events.form.chooseGame"))
                                         .font(.subheadline)
                                     Spacer()
                                     Image(systemName: "chevron.right")
@@ -1208,7 +1208,7 @@ struct CreateEventSheet: View {
 
                         // Platform secimi
                         VStack(alignment: .leading, spacing: 8) {
-                            sectionLabel("Platform (Opsiyonel)")
+                            sectionLabel("events.form.platformOptional")
 
                             ScrollView(.horizontal, showsIndicators: false) {
                                 HStack(spacing: 8) {
@@ -1242,24 +1242,26 @@ struct CreateEventSheet: View {
 
                         // Katilimci sayisi
                         VStack(alignment: .leading, spacing: 8) {
-                            sectionLabel("Maksimum Katilimci: \(Int(maxParticipants))")
+                            Text(String(format: String(localized: "events.form.maxParticipants.count"), Int(maxParticipants)))
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundColor(.gmTextSecondary)
                             Slider(value: $maxParticipants, in: 2...200, step: 1)
                                 .tint(.gmPurple)
                         }
 
                         // Takim boyutu (opsiyonel)
                         VStack(alignment: .leading, spacing: 8) {
-                            sectionLabel("Takim Boyutu (Opsiyonel)")
-                            TextField("orn: 5", text: $teamSize)
+                            sectionLabel("events.form.teamSizeOptional")
+                            TextField("events.form.teamSize.placeholder", text: $teamSize)
                                 .keyboardType(.numberPad)
                                 .textFieldStyle(GamingTextFieldStyle())
                         }
 
                         // Tarih secimi
                         VStack(alignment: .leading, spacing: 8) {
-                            sectionLabel("Baslangic Tarihi")
+                            sectionLabel("events.form.startDate")
                             DatePicker(
-                                "Baslangic",
+                                "events.form.start",
                                 selection: $startDate,
                                 in: Date()...,
                                 displayedComponents: [.date, .hourAndMinute]
@@ -1272,7 +1274,7 @@ struct CreateEventSheet: View {
 
                         // Bitis tarihi (opsiyonel)
                         Toggle(isOn: $hasEndDate) {
-                            Text("Bitis Tarihi Ekle")
+                            Text("events.form.addEndDate")
                                 .font(.subheadline.weight(.medium))
                                 .foregroundColor(.gmTextSecondary)
                         }
@@ -1280,7 +1282,7 @@ struct CreateEventSheet: View {
 
                         if hasEndDate {
                             DatePicker(
-                                "Bitis",
+                                "events.form.end",
                                 selection: $endDate,
                                 in: startDate...,
                                 displayedComponents: [.date, .hourAndMinute]
@@ -1293,43 +1295,43 @@ struct CreateEventSheet: View {
 
                         // Tekrarlayan etkinlik
                         Toggle(isOn: $isRecurring) {
-                            Text("Tekrarlayan Etkinlik")
+                            Text("events.form.recurring")
                                 .font(.subheadline.weight(.medium))
                                 .foregroundColor(.gmTextSecondary)
                         }
                         .tint(.gmPurple)
 
                         if isRecurring {
-                            TextField("orn: Her Cumartesi 20:00", text: $recurringSchedule)
+                            TextField("events.form.recurring.placeholder", text: $recurringSchedule)
                                 .textFieldStyle(GamingTextFieldStyle())
                         }
 
                         // Odul bilgisi
                         VStack(alignment: .leading, spacing: 8) {
-                            sectionLabel("Odul (Opsiyonel)")
-                            TextField("orn: 500 XP + Ozel Rozet", text: $prizeDescription)
+                            sectionLabel("events.form.prizeOptional")
+                            TextField("events.form.prize.placeholder", text: $prizeDescription)
                                 .textFieldStyle(GamingTextFieldStyle())
                         }
 
                         // Rank gereksinimi
                         VStack(alignment: .leading, spacing: 8) {
-                            sectionLabel("Rank Gereksinimi (Opsiyonel)")
-                            TextField("orn: Diamond+", text: $rankRequirement)
+                            sectionLabel("events.form.rankOptional")
+                            TextField("events.form.rank.placeholder", text: $rankRequirement)
                                 .textFieldStyle(GamingTextFieldStyle())
                         }
 
                         // Giris ucreti
                         VStack(alignment: .leading, spacing: 8) {
-                            sectionLabel("Giris Ucreti XP (Opsiyonel)")
-                            TextField("orn: 50", text: $entryFee)
+                            sectionLabel("events.form.entryFeeOptional")
+                            TextField("events.form.entryFee.placeholder", text: $entryFee)
                                 .keyboardType(.numberPad)
                                 .textFieldStyle(GamingTextFieldStyle())
                         }
 
                         // Kurallar
                         VStack(alignment: .leading, spacing: 8) {
-                            sectionLabel("Kurallar (Opsiyonel)")
-                            TextField("Etkinlik kurallari", text: $rules, axis: .vertical)
+                            sectionLabel("events.form.rulesOptional")
+                            TextField("events.form.rules.placeholder", text: $rules, axis: .vertical)
                                 .lineLimit(3...6)
                                 .textFieldStyle(GamingTextFieldStyle())
                         }
@@ -1363,7 +1365,7 @@ struct CreateEventSheet: View {
                                         .tint(.white)
                                         .scaleEffect(0.9)
                                 }
-                                Text("Etkinlik Olustur")
+                                Text("events.create")
                                     .font(.headline.weight(.bold))
                             }
                             .foregroundColor(.white)
@@ -1382,11 +1384,11 @@ struct CreateEventSheet: View {
                     .padding(16)
                 }
             }
-            .navigationTitle("Yeni Etkinlik")
+            .navigationTitle("events.form.title")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button("Iptal") { dismiss() }
+                    Button("common.cancel") { dismiss() }
                         .foregroundColor(.gmTextSecondary)
                 }
             }
@@ -1397,7 +1399,7 @@ struct CreateEventSheet: View {
         .presentationDragIndicator(.visible)
     }
 
-    private func sectionLabel(_ text: String) -> some View {
+    private func sectionLabel(_ text: LocalizedStringKey) -> some View {
         Text(text)
             .font(.subheadline.weight(.semibold))
             .foregroundColor(.gmTextSecondary)
@@ -1425,7 +1427,7 @@ struct GamePickerSheet: View {
                             .font(.system(size: 14))
                             .foregroundColor(.gmTextTertiary)
 
-                        TextField("Oyun ara...", text: $searchText)
+                        TextField("gamePicker.search", text: $searchText)
                             .font(.subheadline)
                             .foregroundColor(.white)
                             .autocorrectionDisabled()
@@ -1453,7 +1455,7 @@ struct GamePickerSheet: View {
                                         .font(.system(size: 16))
                                         .foregroundColor(.gmTextTertiary)
 
-                                    Text("Oyun Secme")
+                                    Text("gamePicker.none")
                                         .font(.subheadline)
                                         .foregroundColor(.gmTextSecondary)
 
@@ -1500,11 +1502,11 @@ struct GamePickerSheet: View {
                     }
                 }
             }
-            .navigationTitle("Oyun Sec")
+            .navigationTitle("gamePicker.title")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Kapat") { dismiss() }
+                    Button("common.close") { dismiss() }
                         .foregroundColor(.gmPurple)
                 }
             }

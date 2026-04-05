@@ -68,21 +68,21 @@ struct EditProfileView: View {
                     .padding(.top, 8)
                 }
             }
-            .navigationTitle("Profili Duzenle")
+            .navigationTitle("edit.title")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarItems }
             .sheet(isPresented: $showImagePicker) {
                 ImagePicker(selectedImages: $selectedImages, maxSelection: 1)
             }
-            .alert("Fotografi Sil", isPresented: $showDeletePhotoAlert) {
-                Button("Sil", role: .destructive) {
+            .alert("edit.deletePhoto.title", isPresented: $showDeletePhotoAlert) {
+                Button("common.delete", role: .destructive) {
                     if let url = photoToDelete {
                         Task { await viewModel.deletePhoto(url: url) }
                     }
                 }
-                Button("Iptal", role: .cancel) {}
+                Button("common.cancel", role: .cancel) {}
             } message: {
-                Text("Bu fotografi silmek istediginize emin misiniz?")
+                Text("edit.deletePhoto.message")
             }
             .onChange(of: selectedImages) { _, newImages in
                 if let image = newImages.first,
@@ -100,7 +100,7 @@ struct EditProfileView: View {
     @ViewBuilder
     private var photoGridSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader(title: "Fotograflar", icon: "photo.on.rectangle.angled")
+            sectionHeader(title: String(localized: "edit.photos"), icon: "photo.on.rectangle.angled")
 
             let maxPhotos = (viewModel.user?.isPremium ?? false)
                 ? AppConstants.Profile.maxPhotos
@@ -192,7 +192,7 @@ struct EditProfileView: View {
                         Image(systemName: "plus.circle.fill")
                             .font(.title2)
                             .foregroundColor(.gmPurple)
-                        Text("Fotograf Ekle")
+                        Text("edit.addPhoto")
                             .font(.caption2.weight(.medium))
                             .foregroundColor(.gmTextTertiary)
                     }
@@ -217,15 +217,15 @@ struct EditProfileView: View {
     @ViewBuilder
     private var basicInfoSection: some View {
         VStack(alignment: .leading, spacing: 14) {
-            sectionHeader(title: "Temel Bilgiler", icon: "person.fill")
+            sectionHeader(title: String(localized: "edit.basicInfo"), icon: "person.fill")
 
             // Gorunen ad
             VStack(alignment: .leading, spacing: 4) {
-                Text("Gorunen Ad")
+                Text("edit.displayName")
                     .font(.caption.weight(.semibold))
                     .foregroundColor(.gmTextSecondary)
 
-                TextField("", text: $displayName, prompt: Text("Gorunen adiniz").foregroundColor(.gmTextTertiary))
+                TextField("", text: $displayName, prompt: Text("edit.displayName.placeholder").foregroundColor(.gmTextTertiary))
                     .font(.body)
                     .foregroundColor(.gmTextPrimary)
                     .padding(12)
@@ -239,11 +239,11 @@ struct EditProfileView: View {
 
             // Gamer tag
             VStack(alignment: .leading, spacing: 4) {
-                Text("Gamer Tag")
+                Text("edit.gamerTag")
                     .font(.caption.weight(.semibold))
                     .foregroundColor(.gmTextSecondary)
 
-                TextField("", text: $gamerTag, prompt: Text("OyuncuAdi123").foregroundColor(.gmTextTertiary))
+                TextField("", text: $gamerTag, prompt: Text("edit.gamerTag.placeholder").foregroundColor(.gmTextTertiary))
                     .font(.system(.body, design: .monospaced))
                     .foregroundColor(.gmTextPrimary)
                     .padding(12)
@@ -272,7 +272,7 @@ struct EditProfileView: View {
             // Biyografi
             VStack(alignment: .leading, spacing: 4) {
                 HStack {
-                    Text("Hakkinda")
+                    Text("edit.bio")
                         .font(.caption.weight(.semibold))
                         .foregroundColor(.gmTextSecondary)
 
@@ -313,7 +313,7 @@ struct EditProfileView: View {
     @ViewBuilder
     private var genderSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader(title: "Cinsiyet", icon: "person.2.fill")
+            sectionHeader(title: String(localized: "edit.gender"), icon: "person.2.fill")
 
             HStack(spacing: 8) {
                 ForEach(Gender.allCases, id: \.self) { gender in
@@ -360,7 +360,7 @@ struct EditProfileView: View {
     private var favoriteGamesSection: some View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
-                sectionHeader(title: "Favori Oyunlar", icon: "gamecontroller.fill")
+                sectionHeader(title: String(localized: "edit.favoriteGames"), icon: "gamecontroller.fill")
                 Spacer()
                 Text("\(favoriteGames.count)/\(AppConstants.Profile.maxFavoriteGames)")
                     .font(.caption)
@@ -368,7 +368,7 @@ struct EditProfileView: View {
             }
 
             if favoriteGames.isEmpty {
-                Text("Henuz favori oyun eklenmedi")
+                Text("edit.noFavoriteGames")
                     .font(.subheadline)
                     .foregroundColor(.gmTextTertiary)
                     .frame(maxWidth: .infinity, alignment: .center)
@@ -400,7 +400,7 @@ struct EditProfileView: View {
                     HStack(spacing: 6) {
                         Image(systemName: "plus.circle.fill")
                             .font(.subheadline)
-                        Text("Oyun Ekle")
+                        Text("edit.addGame")
                             .font(.subheadline.weight(.semibold))
                     }
                     .foregroundColor(.gmPurple)
@@ -417,7 +417,7 @@ struct EditProfileView: View {
     @ViewBuilder
     private var platformsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader(title: "Platformlar", icon: "desktopcomputer")
+            sectionHeader(title: String(localized: "edit.platforms"), icon: "desktopcomputer")
 
             FlowLayout(spacing: 8) {
                 ForEach(GamingPlatform.allCases, id: \.self) { platform in
@@ -467,11 +467,11 @@ struct EditProfileView: View {
     @ViewBuilder
     private var gamingStyleSection: some View {
         VStack(alignment: .leading, spacing: 14) {
-            sectionHeader(title: "Oyun Tarzi", icon: "flame.fill")
+            sectionHeader(title: String(localized: "edit.playstyle"), icon: "flame.fill")
 
             // Oyun tarzi secimi
             VStack(alignment: .leading, spacing: 6) {
-                Text("Tarz")
+                Text("edit.style")
                     .font(.caption.weight(.semibold))
                     .foregroundColor(.gmTextSecondary)
 
@@ -486,7 +486,7 @@ struct EditProfileView: View {
 
             // Yetenek seviyesi secimi
             VStack(alignment: .leading, spacing: 6) {
-                Text("Yetenek Seviyesi")
+                Text("edit.skillLevel")
                     .font(.caption.weight(.semibold))
                     .foregroundColor(.gmTextSecondary)
 
@@ -566,7 +566,7 @@ struct EditProfileView: View {
     @ViewBuilder
     private var personalityTraitsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            sectionHeader(title: "Kisilik Ozellikleri", icon: "sparkles")
+            sectionHeader(title: String(localized: "edit.personalityTraits"), icon: "sparkles")
 
             FlowLayout(spacing: 8) {
                 ForEach(GamerTrait.allCases, id: \.self) { trait in
@@ -616,14 +616,14 @@ struct EditProfileView: View {
     @ViewBuilder
     private var linkedAccountsSection: some View {
         VStack(alignment: .leading, spacing: 14) {
-            sectionHeader(title: "Oyun Hesaplari", icon: "link")
+            sectionHeader(title: String(localized: "edit.gameAccounts"), icon: "link")
 
             accountField(title: "Steam ID", text: $steamID, placeholder: "76561198...")
-            accountField(title: "Riot ID", text: $riotID, placeholder: "Oyuncu#TAG")
-            accountField(title: "Discord", text: $discordTag, placeholder: "kullaniciadi")
-            accountField(title: "PSN ID", text: $psnID, placeholder: "PSN kullanici adi")
-            accountField(title: "Xbox Gamertag", text: $xboxGamertag, placeholder: "Xbox kullanici adi")
-            accountField(title: "Twitch", text: $twitchUsername, placeholder: "Twitch kullanici adi")
+            accountField(title: "Riot ID", text: $riotID, placeholder: String(localized: "edit.riotID.placeholder"))
+            accountField(title: "Discord", text: $discordTag, placeholder: String(localized: "edit.discord.placeholder"))
+            accountField(title: "PSN ID", text: $psnID, placeholder: String(localized: "edit.psnID.placeholder"))
+            accountField(title: "Xbox Gamertag", text: $xboxGamertag, placeholder: String(localized: "edit.xbox.placeholder"))
+            accountField(title: "Twitch", text: $twitchUsername, placeholder: String(localized: "edit.twitch.placeholder"))
         }
         .padding(16)
         .gamingCard()
@@ -657,7 +657,7 @@ struct EditProfileView: View {
     @ViewBuilder
     private var saveButton: some View {
         GlowButton(
-            title: "Kaydet",
+            title: String(localized: "common.save"),
             icon: "checkmark.circle.fill",
             style: .primary,
             size: .large,
@@ -674,14 +674,14 @@ struct EditProfileView: View {
     @ToolbarContentBuilder
     private var toolbarItems: some ToolbarContent {
         ToolbarItem(placement: .topBarLeading) {
-            Button("Iptal") {
+            Button("common.cancel") {
                 dismiss()
             }
             .foregroundColor(.gmTextSecondary)
         }
 
         ToolbarItem(placement: .topBarTrailing) {
-            Button("Kaydet") {
+            Button("common.save") {
                 saveProfile()
             }
             .font(.body.weight(.semibold))
@@ -720,11 +720,11 @@ struct EditProfileView: View {
         if tag.isEmpty {
             gamerTagError = nil
         } else if tag.count < AppConstants.Profile.gamerTagMinLength {
-            gamerTagError = "En az \(AppConstants.Profile.gamerTagMinLength) karakter olmali"
+            gamerTagError = String(format: String(localized: "edit.gamerTag.tooShort"), AppConstants.Profile.gamerTagMinLength)
         } else if tag.count > AppConstants.Profile.gamerTagMaxLength {
-            gamerTagError = "En fazla \(AppConstants.Profile.gamerTagMaxLength) karakter olmali"
+            gamerTagError = String(format: String(localized: "edit.gamerTag.tooLong"), AppConstants.Profile.gamerTagMaxLength)
         } else if !tag.isValidGamerTag {
-            gamerTagError = "Sadece harf, rakam ve alt cizgi kullanilabilir"
+            gamerTagError = String(localized: "edit.gamerTag.invalidChars")
         } else {
             gamerTagError = nil
         }

@@ -24,15 +24,23 @@ struct GameLibraryView: View {
     // MARK: - Siralama secenekleri
 
     enum SortOption: String, CaseIterable {
-        case name = "Ada Gore"
-        case hours = "Saate Gore"
-        case recent = "Son Oynanan"
+        case name
+        case hours
+        case recent
 
         var icon: String {
             switch self {
             case .name: return "textformat.abc"
             case .hours: return "clock"
             case .recent: return "calendar"
+            }
+        }
+
+        var displayName: String {
+            switch self {
+            case .name: return String(localized: "library.sort.name")
+            case .hours: return String(localized: "library.sort.hours")
+            case .recent: return String(localized: "library.sort.recent")
             }
         }
     }
@@ -59,7 +67,7 @@ struct GameLibraryView: View {
                     }
                 }
             }
-            .navigationTitle("Oyun Kutuphanem")
+            .navigationTitle("library.myLibrary")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { toolbarItems }
             .sheet(isPresented: $showAddGame) {
@@ -85,7 +93,7 @@ struct GameLibraryView: View {
                 .font(.body)
                 .foregroundColor(.gmTextTertiary)
 
-            TextField("", text: $searchText, prompt: Text("Oyun ara...").foregroundColor(.gmTextTertiary))
+            TextField("", text: $searchText, prompt: Text("library.searchPlaceholder").foregroundColor(.gmTextTertiary))
                 .font(.body)
                 .foregroundColor(.gmTextPrimary)
                 .autocorrectionDisabled()
@@ -128,7 +136,7 @@ struct GameLibraryView: View {
 
                 // Platform filtresi
                 filterChip(
-                    title: selectedPlatformFilter?.displayName ?? "Platform",
+                    title: selectedPlatformFilter?.displayName ?? String(localized: "library.platform"),
                     icon: "desktopcomputer",
                     isActive: selectedPlatformFilter != nil
                 ) {
@@ -148,7 +156,7 @@ struct GameLibraryView: View {
 
                 // Tur filtresi
                 filterChip(
-                    title: selectedGenreFilter?.displayName ?? "Tur",
+                    title: selectedGenreFilter?.displayName ?? String(localized: "library.genre"),
                     icon: "gamecontroller",
                     isActive: selectedGenreFilter != nil
                 ) {
@@ -194,7 +202,7 @@ struct GameLibraryView: View {
             HStack(spacing: 4) {
                 Image(systemName: option.icon)
                     .font(.system(size: 11, weight: .semibold))
-                Text(option.rawValue)
+                Text(option.displayName)
                     .font(.caption.weight(.semibold))
             }
             .foregroundColor(isSelected ? .gmPurple : .gmTextSecondary)
@@ -362,23 +370,23 @@ struct GameLibraryView: View {
                 .foregroundColor(.gmTextTertiary)
 
             if searchText.isEmpty {
-                Text("Kutuphanen bos")
+                Text("library.empty.title")
                     .font(.headline)
                     .foregroundColor(.gmTextSecondary)
-                Text("Oyun ekleyerek kutuphaneni doldur!")
+                Text("library.empty.message")
                     .font(.subheadline)
                     .foregroundColor(.gmTextTertiary)
             } else {
-                Text("Sonuc bulunamadi")
+                Text("library.noResults")
                     .font(.headline)
                     .foregroundColor(.gmTextSecondary)
-                Text("\"\(searchText)\" ile eslesen oyun yok")
+                Text(String(format: String(localized: "library.noResultsFor"), searchText))
                     .font(.subheadline)
                     .foregroundColor(.gmTextTertiary)
             }
 
             GlowButton(
-                title: "Oyun Ekle",
+                title: String(localized: "library.addGame"),
                 icon: "plus.circle.fill",
                 style: .primary,
                 size: .medium
@@ -406,7 +414,7 @@ struct GameLibraryView: View {
                     HStack(spacing: 10) {
                         Image(systemName: "magnifyingglass")
                             .foregroundColor(.gmTextTertiary)
-                        TextField("", text: .constant(""), prompt: Text("Oyun ara...").foregroundColor(.gmTextTertiary))
+                        TextField("", text: .constant(""), prompt: Text("library.searchPlaceholder").foregroundColor(.gmTextTertiary))
                             .font(.body)
                             .foregroundColor(.gmTextPrimary)
                     }
@@ -430,11 +438,11 @@ struct GameLibraryView: View {
                     }
                 }
             }
-            .navigationTitle("Oyun Ekle")
+            .navigationTitle("library.addGame")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("Kapat") { showAddGame = false }
+                    Button("common.close") { showAddGame = false }
                         .foregroundColor(.gmTextSecondary)
                 }
             }
@@ -516,13 +524,13 @@ struct GameLibraryView: View {
 
                         // Detaylar
                         VStack(spacing: 12) {
-                            detailRow(label: "Tur", value: game.genre.displayName, icon: game.genre.iconName)
-                            detailRow(label: "Platform", value: game.platformsDisplayString, icon: "desktopcomputer")
+                            detailRow(label: String(localized: "library.genre"), value: game.genre.displayName, icon: game.genre.iconName)
+                            detailRow(label: String(localized: "library.platform"), value: game.platformsDisplayString, icon: "desktopcomputer")
                             if let hours = game.formattedHoursPlayed {
-                                detailRow(label: "Oynama Suresi", value: hours, icon: "clock")
+                                detailRow(label: String(localized: "library.playtime"), value: hours, icon: "clock")
                             }
                             if let rank = game.rank {
-                                detailRow(label: "Rank", value: rank, icon: "trophy.fill")
+                                detailRow(label: String(localized: "library.rankLabel"), value: rank, icon: "trophy.fill")
                             }
                         }
                         .padding(16)
@@ -530,7 +538,7 @@ struct GameLibraryView: View {
 
                         // Favorilere ekle/cikar
                         GlowButton(
-                            title: game.isFavorite ? "Favorilerden Cikar" : "Favorilere Ekle",
+                            title: game.isFavorite ? String(localized: "library.removeFromFavorites") : String(localized: "library.addToFavorites"),
                             icon: game.isFavorite ? "star.slash" : "star.fill",
                             style: game.isFavorite ? .secondary : .primary,
                             size: .medium

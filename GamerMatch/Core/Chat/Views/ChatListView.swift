@@ -32,13 +32,13 @@ struct ChatListView: View {
                     chatListContent
                 }
             }
-            .navigationTitle("Mesajlar")
+            .navigationTitle("chat.list.title")
             .navigationBarTitleDisplayMode(.large)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .searchable(
                 text: $searchText,
                 placement: .navigationBarDrawer(displayMode: .always),
-                prompt: "Isim ile ara..."
+                prompt: Text("chat.list.search")
             )
             .task {
                 await viewModel.loadMatches(userID: currentUserID)
@@ -70,7 +70,7 @@ struct ChatListView: View {
 
     private var newMatchesSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Yeni Eslesmeler")
+            Text("chat.list.newMatches")
                 .font(.headline.weight(.bold))
                 .foregroundColor(.gmTextPrimary)
                 .padding(.horizontal)
@@ -102,7 +102,7 @@ struct ChatListView: View {
                 isOnline: true
             )
 
-            Text(match.otherUserID(currentUserID: currentUserID) ?? "Oyuncu")
+            Text(match.otherUserID(currentUserID: currentUserID) ?? String(localized: "chat.list.player"))
                 .font(.caption)
                 .foregroundColor(.gmTextSecondary)
                 .lineLimit(1)
@@ -114,7 +114,7 @@ struct ChatListView: View {
 
     private var activeChatsSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Sohbetler")
+            Text("chat.list.conversations")
                 .font(.headline.weight(.bold))
                 .foregroundColor(.gmTextPrimary)
                 .padding(.horizontal)
@@ -143,7 +143,7 @@ struct ChatListView: View {
 
             // Isim ve son mesaj onizlemesi
             VStack(alignment: .leading, spacing: 4) {
-                Text(match.otherUserID(currentUserID: currentUserID) ?? "Oyuncu")
+                Text(match.otherUserID(currentUserID: currentUserID) ?? String(localized: "chat.list.player"))
                     .font(.subheadline.weight(.semibold))
                     .foregroundColor(.gmTextPrimary)
                     .lineLimit(1)
@@ -193,7 +193,7 @@ struct ChatListView: View {
                     }
                 }
             } else {
-                Text("Sohbete basla!")
+                Text("chat.list.startPrompt")
             }
         }
         .font(.caption)
@@ -226,11 +226,11 @@ struct ChatListView: View {
                 )
                 .neonGlow(color: .gmPurple, radius: 16)
 
-            Text("Henuz eslesmenis yok")
+            Text("chat.list.empty.title")
                 .font(.title3.weight(.bold))
                 .foregroundColor(.gmTextPrimary)
 
-            Text("Kesfet'e git ve oyuncu arkadaslar bul!")
+            Text("chat.list.empty.message")
                 .font(.subheadline)
                 .foregroundColor(.gmTextSecondary)
                 .multilineTextAlignment(.center)
@@ -245,7 +245,7 @@ struct ChatListView: View {
             ProgressView()
                 .progressViewStyle(CircularProgressViewStyle(tint: .gmPurple))
                 .scaleEffect(1.2)
-            Text("Sohbetler yukleniyor...")
+            Text("loading.chats")
                 .font(.subheadline)
                 .foregroundColor(.gmTextSecondary)
         }

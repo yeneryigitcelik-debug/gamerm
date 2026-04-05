@@ -57,12 +57,12 @@ struct GameInviteView: View {
                 }
                 .scrollIndicators(.hidden)
             }
-            .navigationTitle("Oyun Daveti")
+            .navigationTitle("chat.invite.title")
             .navigationBarTitleDisplayMode(.inline)
             .toolbarColorScheme(.dark, for: .navigationBar)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Iptal") {
+                    Button(String(localized: "common.cancel")) {
                         dismiss()
                     }
                     .foregroundColor(.gmPurple)
@@ -75,7 +75,7 @@ struct GameInviteView: View {
 
     private var gamePickerSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionHeader(title: "Oyun Sec", icon: "gamecontroller.fill")
+            sectionHeader(titleKey: "chat.invite.chooseGame", icon: "gamecontroller.fill")
 
             // Ortak oyunlar gridi
             LazyVGrid(
@@ -95,7 +95,7 @@ struct GameInviteView: View {
                 HStack {
                     Image(systemName: "info.circle.fill")
                         .foregroundColor(.gmCyan)
-                    Text("Ortak oyun bulunamadi")
+                    Text("chat.invite.noCommonGames")
                         .font(.caption)
                         .foregroundColor(.gmTextSecondary)
                 }
@@ -148,7 +148,7 @@ struct GameInviteView: View {
 
     private var platformPickerSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionHeader(title: "Platform", icon: "desktopcomputer")
+            sectionHeader(titleKey: "chat.invite.platform", icon: "desktopcomputer")
 
             ScrollView(.horizontal, showsIndicators: false) {
                 HStack(spacing: 10) {
@@ -199,9 +199,9 @@ struct GameInviteView: View {
 
     private var messageSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionHeader(title: "Mesaj (Opsiyonel)", icon: "text.bubble.fill")
+            sectionHeader(titleKey: "chat.invite.message", icon: "text.bubble.fill")
 
-            TextField("Hadi bir mac atalim!", text: $inviteMessage, axis: .vertical)
+            TextField("chat.invite.messagePlaceholder", text: $inviteMessage, axis: .vertical)
                 .textFieldStyle(.plain)
                 .font(.subheadline)
                 .foregroundColor(.gmTextPrimary)
@@ -220,11 +220,11 @@ struct GameInviteView: View {
 
     private var scheduleSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionHeader(title: "Zamanlama", icon: "clock.fill")
+            sectionHeader(titleKey: "chat.invite.schedule", icon: "clock.fill")
 
             // Zamanlanmis oyun acma/kapama
             Toggle(isOn: $useScheduledTime) {
-                Text("Belirli bir zaman planla")
+                Text("chat.invite.scheduleToggle")
                     .font(.subheadline)
                     .foregroundColor(.gmTextPrimary)
             }
@@ -240,7 +240,7 @@ struct GameInviteView: View {
             // Tarih ve saat secici
             if useScheduledTime {
                 DatePicker(
-                    "Oyun zamani",
+                    "chat.invite.gameTime",
                     selection: $scheduledDate,
                     in: Date()...,
                     displayedComponents: [.date, .hourAndMinute]
@@ -263,7 +263,7 @@ struct GameInviteView: View {
 
     private var previewSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            sectionHeader(title: "Onizleme", icon: "eye.fill")
+            sectionHeader(titleKey: "chat.invite.preview", icon: "eye.fill")
 
             // Davet karti onizlemesi
             VStack(alignment: .leading, spacing: 10) {
@@ -272,7 +272,7 @@ struct GameInviteView: View {
                         .font(.system(size: 18))
                         .foregroundColor(.gmCyan)
 
-                    Text("Oyun Daveti!")
+                    Text("chat.bubble.gameInviteTitle")
                         .font(.subheadline.weight(.bold))
                         .foregroundColor(.white)
                 }
@@ -340,7 +340,7 @@ struct GameInviteView: View {
 
     private var sendSection: some View {
         GlowButton(
-            title: "Oyun Daveti Gonder",
+            title: String(localized: "chat.invite.sendCTA"),
             icon: "paperplane.fill",
             style: .primary,
             size: .large,
@@ -371,13 +371,13 @@ struct GameInviteView: View {
     // MARK: - Yardimci gorunumler
 
     /// Bolum basligi
-    private func sectionHeader(title: String, icon: String) -> some View {
+    private func sectionHeader(titleKey: LocalizedStringKey, icon: String) -> some View {
         HStack(spacing: 6) {
             Image(systemName: icon)
                 .font(.system(size: 14))
                 .foregroundColor(.gmPurple)
 
-            Text(title)
+            Text(titleKey)
                 .font(.subheadline.weight(.bold))
                 .foregroundColor(.gmTextPrimary)
         }

@@ -152,6 +152,363 @@
 "discover.superLike" = "Super Begeni";
 "discover.boost" = "Yukselt";
 
+/* MARK: - Kaydirma etiketleri */
+"swipe.like" = "BEGEN";
+"swipe.nope" = "GEC";
+"swipe.superLike" = "SUPER BEGEN";
+
+/* MARK: - Uygulama slogani */
+"app.tagline" = "Oyuncu Esini Bul";
+
+/* MARK: - Giris ekstralari */
+"auth.error.emailRequired" = "Lutfen e-posta adresini gir.";
+"auth.error.minAge" = "GamerMatch'i kullanmak icin en az %d yasinda olmalisin.";
+"auth.signUp.tagline" = "Hesabini olustur";
+"auth.signUp.section.personalInfo" = "Kisisel bilgiler";
+"auth.signUp.section.accountInfo" = "Hesap bilgileri";
+"auth.signUp.gamerTag" = "Oyuncu etiketi";
+"auth.signUp.gamerTagCharCount" = "%d / %d";
+"auth.signUp.passwordHint" = "En az 8 karakter";
+"auth.signUp.passwordsMatch" = "Sifreler eslesti";
+"auth.signUp.passwordsMismatch" = "Sifreler eslesmiyor";
+"auth.signUp.ageYears" = "%d yasinda";
+"auth.signUp.minAgeWarning" = "En az %d yasinda olmalisin.";
+"auth.signUp.gender" = "Cinsiyet";
+"auth.signUp.loading" = "Hesabin olusturuluyor...";
+"auth.signUp.validation.displayNameRequired" = "Lutfen bir gorunen ad gir.";
+"auth.signUp.validation.gamerTagMin" = "Oyuncu etiketi en az %d karakter olmali.";
+"auth.signUp.validation.gamerTagMax" = "Oyuncu etiketi en fazla %d karakter olabilir.";
+"auth.signUp.validation.passwordMin" = "Sifre en az %d karakter olmali.";
+"auth.signUp.validation.minAge" = "En az %d yasinda olmalisin.";
+"auth.signUp.validation.selectGender" = "Lutfen bir cinsiyet sec.";
+
+/* MARK: - Profil kurulumu ekstralari */
+"setup.style.title" = "Oyun tarzin";
+"setup.style.subtitle" = "Genelde nasil oynarsin?";
+"setup.style.competitive.desc" = "Siralamada tirmanmayi ve kazanmayi severim.";
+"setup.style.casual.desc" = "Eglence icin oynarim, rahat bir havayi severim.";
+"setup.style.mixed.desc" = "Hem ranked hem de casual oyunlardan keyif alirim.";
+"setup.style.contentCreator.desc" = "Yayin yapmak ve icerik uretmek benim isim.";
+"setup.style.speedrunner.desc" = "Rekor kirma ve hiz odakli oynarim.";
+"setup.style.collector.desc" = "Her basarimi toplamak ve her seyi kesfetmek isterim.";
+"setup.skill.title" = "Yetenek seviyen";
+"setup.skill.subtitle" = "Kendini hangi seviyede goruyorsun?";
+"setup.skill.noob.desc" = "Yeni basladim, hala ogreniyorum.";
+"setup.skill.casual.desc" = "Arada sirada oynarim.";
+"setup.skill.average.desc" = "Ortalama bir oyuncuyum.";
+"setup.skill.aboveAverage.desc" = "Ortalamanin uzerindeyim.";
+"setup.skill.pro.desc" = "Profesyonel seviyede oynarim.";
+"setup.skill.esports.desc" = "Turnuva ve e-spor deneyimim var.";
+"setup.lookingFor.title" = "Ne ariyorsun?";
+"setup.lookingFor.subtitle" = "Istedigin kadar secebilirsin.";
+"setup.linking.title" = "Hesaplarini bagla";
+"setup.linking.subtitle" = "Oyun hesaplarini bagla - opsiyoneldir, sonra da ekleyebilirsin.";
+"setup.linking.steam.placeholder" = "Steam Community ID";
+"setup.linking.riot.placeholder" = "Kullanici#TAG";
+"setup.linking.discord.placeholder" = "kullaniciadi";
+"setup.linking.optionalNote" = "Baglama opsiyoneldir. Istedigin zaman profil ayarlarindan hesap ekleyebilirsin.";
+"setup.complete" = "Tamamla";
+"setup.creatingProfile" = "Profilin olusturuluyor...";
+"setup.games.rangeSubtitle" = "%d-%d oyun sec.";
+"setup.games.selectedCount" = "%d secildi";
+"setup.genres.title" = "Favori turler";
+"setup.genres.subtitle" = "Sevdigin turleri sec.";
+
+/* MARK: - Kesfet ekstralari */
+"discover.swipesLeft" = "Kalan swipe: %lld";
+"discover.empty.loadingMore" = "Yeni oyuncular yukleniyor...";
+"discover.empty.checkBack" = "Yakinindaki tum profilleri gordun.\nBirazdan yeni oyuncular gelecek!";
+"discover.error.loadFailed" = "Profiller yuklenemedi. Lutfen tekrar dene.";
+"discover.error.swipesExhausted" = "Gunluk swipe hakkin doldu. Premium'a gec!";
+"discover.error.swipeFailed" = "Swipe islemi basarisiz oldu. Lutfen tekrar dene.";
+"discover.error.superLikesExhausted" = "Gunluk Super Like hakkin doldu.";
+"discover.error.superLikeFailed" = "Super Like gonderilemedi.";
+"discover.error.undoFailed" = "Geri alma islemi basarisiz.";
+
+/* MARK: - Filtre ekstralari */
+"filters.ageMin" = "Min yas";
+"filters.ageMax" = "Max yas";
+"filters.maxDistance" = "Maksimum mesafe";
+"filters.distance.unlimited" = "Sinirsiz";
+"filters.genderPreference" = "Cinsiyet tercihi";
+"filters.gameGenre" = "Oyun turu";
+"filters.skillLevel" = "Yetenek seviyesi";
+"filters.playTime" = "Oyun zamani";
+"filters.verifiedOnly" = "Sadece dogrulanmis";
+"filters.onlineOnly" = "Sadece cevrimici";
+
+/* MARK: - Profil karti ekstralari */
+"profileCard.online" = "Cevrimici";
+"profileCard.level" = "Sv %lld";
+"profileCard.match" = "Eslesme";
+"profileCard.compatibility" = "Uyum";
+"profileCard.about" = "Hakkinda";
+"profileCard.gamerInfo" = "Oyuncu bilgileri";
+"profileCard.playTime" = "Oyun zamani";
+"profileCard.weekly" = "Haftalik";
+"profileCard.lookingFor" = "Aranan";
+"profileCard.favoriteGames" = "Favori oyunlar";
+"profileCard.personality" = "Kisilik";
+
+/* MARK: - Eslesme ekstralari */
+"match.later" = "Sonra";
+"match.commonGamesCount" = "%lld ortak oyununuz var!";
+"match.compatibilityPercent" = "%%%lld uyumlu";
+"match.sendMessage" = "Mesaj gonder";
+"match.sendGameInvite" = "Oyun daveti gonder";
+"match.label.perfect" = "Mukemmel eslesme";
+"match.label.great" = "Harika eslesme";
+"match.label.good" = "Iyi eslesme";
+"match.label.basic" = "Eslesme";
+
+/* MARK: - Sohbet ekstralari */
+"chat.list.conversations" = "Sohbetler";
+"chat.list.player" = "Oyuncu";
+"chat.list.startPrompt" = "Selam vererek basla";
+"chat.room.nowPlaying" = "Su an oynuyor: %@";
+"chat.room.unknownGame" = "Bilinmiyor";
+"chat.room.attach.gameInvite" = "Oyun daveti";
+"chat.room.attach.gif" = "GIF";
+"chat.room.attach.clip" = "Oyun klibi";
+"chat.bubble.gameInviteTitle" = "Oyun daveti!";
+"chat.bubble.gameInviteSubtitle" = "Hadi beraber oynayalim!";
+"chat.bubble.accept" = "Kabul et";
+"chat.bubble.decline" = "Reddet";
+"chat.invite.platform" = "Platform";
+"chat.invite.schedule" = "Zamanlama";
+"chat.invite.scheduleToggle" = "Belirli bir saat planla";
+"chat.invite.gameTime" = "Oyun saati";
+"chat.invite.preview" = "Onizleme";
+"chat.invite.messagePlaceholder" = "Hadi bir mac atalim!";
+"chat.invite.noCommonGames" = "Henuz ortak oyun yok";
+"chat.invite.sendCTA" = "Oyun daveti gonder";
+"chat.error.loadMatches" = "Eslesmeler yuklenemedi: %@";
+"chat.error.sendMessage" = "Mesaj gonderilemedi: %@";
+"chat.error.sendInvite" = "Oyun daveti gonderilemedi: %@";
+
+/* MARK: - Profil ekstralari */
+"profile.myProfile" = "Profilim";
+"profile.notFound" = "Profil bulunamadi";
+"profile.nextLevel" = "Sonraki: %@ - %d XP";
+"profile.myGames" = "Oyunlarim";
+"profile.myPlatforms" = "Platformlarim";
+"profile.playstyle" = "Oyun tarzi";
+"profile.personality" = "Kisilik";
+"profile.about" = "Hakkimda";
+"profile.linkedAccounts" = "Bagli hesaplar";
+"profile.notLinked" = "Bagli degil";
+"profile.gameStats" = "Oyun istatistikleri";
+"profile.levelUp.title" = "SEVIYE ATLADIN!";
+"profile.levelUp.awesome" = "Harika!";
+"profile.stats.matches" = "Eslesme";
+"profile.stats.games" = "Oyun";
+"profile.stats.level" = "Seviye";
+"profile.stats.levelValue" = "Sv %d";
+"profile.error.notSignedIn" = "Once giris yapmalisin.";
+
+/* MARK: - Profili duzenle ekstralari */
+"edit.photos" = "Fotograflar";
+"edit.addPhoto" = "Fotograf ekle";
+"edit.deletePhoto.title" = "Fotografi sil?";
+"edit.deletePhoto.message" = "Bu, fotografi profilinden kaldirir.";
+"edit.basicInfo" = "Temel bilgiler";
+"edit.displayName.placeholder" = "Gorunen adin";
+"edit.gamerTag" = "Oyuncu etiketi";
+"edit.gamerTag.placeholder" = "OyuncuAdi123";
+"edit.gender" = "Cinsiyet";
+"edit.favoriteGames" = "Favori oyunlar";
+"edit.noFavoriteGames" = "Henuz favori oyun yok";
+"edit.addGame" = "Oyun ekle";
+"edit.platforms" = "Platformlar";
+"edit.playstyle" = "Oyun tarzi";
+"edit.style" = "Tarz";
+"edit.skillLevel" = "Yetenek seviyesi";
+"edit.personalityTraits" = "Kisilik ozellikleri";
+"edit.gameAccounts" = "Oyun hesaplari";
+"edit.riotID.placeholder" = "Kullanici#TAG";
+"edit.discord.placeholder" = "kullaniciadi";
+"edit.psnID.placeholder" = "PSN kullanici adi";
+"edit.xbox.placeholder" = "Xbox gamertag";
+"edit.twitch.placeholder" = "Twitch kullanici adi";
+"edit.gamerTag.tooShort" = "Oyuncu etiketi cok kisa.";
+"edit.gamerTag.tooLong" = "Oyuncu etiketi cok uzun.";
+"edit.gamerTag.invalidChars" = "Oyuncu etiketinde gecersiz karakter var.";
+
+/* MARK: - Istatistik ekstralari */
+"stats.gameStats" = "Oyun istatistikleri";
+"stats.levelCaps" = "SEVIYE";
+"stats.totalPlaytime" = "Toplam oynama suresi";
+"stats.favoriteGenre" = "Favori tur";
+"stats.mostPlayed" = "En cok oynanan";
+"stats.platform" = "Platform";
+"stats.style" = "Tarz";
+"stats.skillLevel" = "Yetenek seviyesi";
+"stats.unknown" = "Bilinmiyor";
+"stats.genreBreakdown" = "Tur dagilimi";
+"stats.noGenres" = "Henuz tur yok";
+"stats.platformStats" = "%@ istatistikleri";
+"stats.connected" = "Bagli";
+"stats.connectAccounts.title" = "Hesaplarini bagla";
+"stats.connectAccounts.message" = "Gercek istatistiklerini gormek icin Steam, Riot, PSN veya Xbox bagla.";
+"stats.connectAccount" = "Hesap bagla";
+"stats.loading" = "Istatistikler yukleniyor...";
+"stats.loadFailed" = "Istatistikler yuklenemedi.";
+"stats.hours" = "%d sa";
+"stats.hoursK" = "%.1fB sa";
+"stats.steam.totalGames" = "Sahip olunan oyunlar";
+"stats.steam.totalHours" = "Toplam saat";
+"stats.steam.lastTwoWeeks" = "Son 2 hafta";
+"stats.steam.achievements" = "Basarimlar";
+"stats.riot.rank" = "Rutbe";
+"stats.riot.winRate" = "Kazanma orani";
+"stats.riot.totalMatches" = "Oynanan mac";
+"stats.riot.mainRole" = "Ana rol";
+
+/* MARK: - Kutuphane ekstralari */
+"library.myLibrary" = "Kutuphanem";
+"library.searchPlaceholder" = "Kutuphanemde ara";
+"library.sort.name" = "Isim";
+"library.sort.hours" = "Saat";
+"library.sort.recent" = "Yeni";
+"library.platform" = "Platform";
+"library.genre" = "Tur";
+"library.noResults" = "Sonuc yok";
+"library.noResultsFor" = "\"%@\" icin sonuc yok";
+"library.addGame" = "Oyun ekle";
+"library.playtime" = "Oynama suresi";
+"library.addToFavorites" = "Favorilere ekle";
+"library.removeFromFavorites" = "Favorilerden cikar";
+"library.rankLabel" = "Rutbe";
+
+/* MARK: - Ayar ekstralari */
+"settings.email" = "E-posta";
+"settings.changePassword" = "Sifreyi degistir";
+"settings.phoneNumber" = "Telefon numarasi";
+"settings.notSet" = "Ayarlanmamis";
+"settings.accountVerification" = "Hesap dogrulama";
+"settings.verified" = "Dogrulandi";
+"settings.unverified" = "Dogrulanmadi";
+"settings.matchPrefs" = "Eslesme tercihleri";
+"settings.ageRange" = "Yas araligi";
+"settings.maxDistance" = "Maksimum mesafe";
+"settings.genderPreference" = "Cinsiyet tercihi";
+"settings.min" = "Min";
+"settings.max" = "Max";
+"settings.notifications.matches.subtitle" = "Seninle eslesen birini bildir";
+"settings.notifications.messages.subtitle" = "Yeni mesajlarda haber ver";
+"settings.notifications.invites.subtitle" = "Oyun davetlerini bildir";
+"settings.notifications.lfg" = "LFG ilanlari";
+"settings.notifications.lfg.subtitle" = "Oyuncu arayan yeni takimlar";
+"settings.hideProfile" = "Profili gizle";
+"settings.hideProfile.subtitle" = "Kesfi duraklat. Swipe yigininda gorunmezsin.";
+"settings.shareLocation" = "Konumu paylas";
+"settings.shareLocation.subtitle" = "Yakinindaki oyuncularla eslesmek icin kullanilir";
+"settings.privacy.showOnline.subtitle" = "Cevrimiciysen eslesmelere goster";
+"settings.premium" = "Premium";
+"settings.premiumMember" = "Premium uye";
+"settings.freePlan" = "Ucretsiz plan";
+"settings.allFeaturesActive" = "Tum ozellikler acik";
+"settings.limitedFeatures" = "Sinirli ozellikler";
+"settings.premium.unlimitedSwipes" = "Sinirsiz swipe";
+"settings.premium.sixPhotos" = "6 fotografa kadar";
+"settings.premium.seeWhoLikes" = "Seni kimin begendigini gor";
+"settings.premium.advancedFilters" = "Gelismis filtreler";
+"settings.premium.adFree" = "Reklamsiz deneyim";
+"settings.upgradeToPremium" = "Premium'a yukselt";
+"settings.support" = "Destek";
+"settings.faq" = "SSS";
+"settings.contactUs" = "Bize ulas";
+"settings.deleteConfirm.title" = "Hesabini silmek istiyor musun?";
+"settings.deleteConfirm.message" = "Bu islem kalicidir. Eslesmelerin, sohbetlerin ve profilin tamamen silinir.";
+"settings.deleteConfirm.action" = "Kalici olarak sil";
+"settings.notSignedIn" = "Giris yapmadin";
+
+/* MARK: - LFG ekstralari */
+"lfg.error.signInRequired" = "Gonderi olusturmak icin giris yap.";
+"lfg.filter.game" = "Oyun";
+"lfg.filter.platform" = "Platform";
+"lfg.filter.time" = "Zaman";
+"lfg.author.you" = "Sen";
+"lfg.author.player" = "Oyuncu";
+"lfg.slots.label" = "%@ oyuncu";
+"lfg.time.soon" = "Yakinda";
+"lfg.time.today" = "Bugun %@";
+"lfg.time.now" = "Simdi";
+"lfg.action.yours" = "Senin";
+"lfg.action.join" = "Katil";
+"lfg.action.leave" = "Ayril";
+"lfg.deletePost" = "Gonderiyi sil";
+"lfg.loading" = "Gonderiler yukleniyor...";
+"lfg.form.game" = "Oyun";
+"lfg.form.platform" = "Platform";
+"lfg.form.title" = "Baslik";
+"lfg.form.title.placeholder" = "Ornegin: Ranked 5 kisi araniyor";
+"lfg.form.description" = "Aciklama";
+"lfg.form.description.placeholder" = "Detaylar, kurallar, beklentiler...";
+"lfg.form.playerCount" = "Gereken oyuncu";
+"lfg.form.time" = "Zaman";
+"lfg.form.scheduleToggle" = "Belirli bir saat planla";
+"lfg.form.dateTime" = "Tarih ve saat";
+"lfg.form.rankRequirement" = "Rutbe gereksinimi (opsiyonel)";
+"lfg.form.rankRequirement.placeholder" = "Ornegin: Diamond+, Gold 3";
+
+/* MARK: - Etkinlik ekstralari */
+"events.error.signInRequired" = "Etkinlik duzenlemek icin giris yap.";
+"events.error.joinSignIn" = "Katilmak icin giris yap.";
+"events.error.leaveSignIn" = "Ayrilmak icin giris yap.";
+"events.error.createSignIn" = "Etkinlik duzenlemek icin giris yap.";
+"events.success.joined" = "%@ etkinligine katildin!";
+"events.success.left" = "%@ etkinliginden ayrildin.";
+"events.success.cancelled" = "%@ iptal edildi.";
+"events.success.reminderSet" = "Hatirlatma kuruldu!";
+"events.success.created" = "Etkinlik olusturuldu!";
+"events.slotsLeft" = "%d yer kaldi";
+"events.yourEvent" = "Senin etkinligin";
+"events.leaveEvent" = "Etkinlikten ayril";
+"events.setReminder" = "Hatirlatma kur";
+"events.cancel" = "Etkinligi iptal et";
+"events.detail.title" = "Etkinlik detayi";
+"events.detail.platform" = "Platform";
+"events.detail.teamSize" = "Takim boyutu";
+"events.detail.prize" = "Odul";
+"events.detail.rankRequirement" = "Rutbe gereksinimi";
+"events.detail.entryFee" = "Giris ucreti";
+"events.detail.recurring" = "Tekrarlayan";
+"events.detail.rules" = "Kurallar";
+"events.form.type" = "Etkinlik turu";
+"events.form.name.placeholder" = "Etkinlik basligi";
+"events.form.gameOptional" = "Oyun (opsiyonel)";
+"events.form.chooseGame" = "Oyun sec";
+"events.form.platformOptional" = "Platform (opsiyonel)";
+"events.form.maxParticipants.count" = "Maksimum katilimci: %d";
+"events.form.teamSizeOptional" = "Takim boyutu (opsiyonel)";
+"events.form.teamSize.placeholder" = "ornegin: 5";
+"events.form.startDate" = "Baslangic tarihi";
+"events.form.start" = "Baslangic";
+"events.form.end" = "Bitis";
+"events.form.addEndDate" = "Bitis tarihi ekle";
+"events.form.recurring" = "Tekrarlayan etkinlik";
+"events.form.recurring.placeholder" = "Ornegin: Her Cuma 20:00";
+"events.form.prizeOptional" = "Odul (opsiyonel)";
+"events.form.prize.placeholder" = "Ornegin: 1000 TL hediye kart";
+"events.form.entryFeeOptional" = "Giris ucreti (opsiyonel)";
+"events.form.entryFee.placeholder" = "Ucretsiz";
+"events.form.rankOptional" = "Rutbe gereksinimi (opsiyonel)";
+"events.form.rank.placeholder" = "Ornegin: Diamond+";
+"events.form.rulesOptional" = "Kurallar (opsiyonel)";
+"events.form.rules.placeholder" = "Etkinlik kurallari ve detaylar...";
+
+/* MARK: - Siralama ekstralari */
+"leaderboard.loading" = "Siralama yukleniyor...";
+"leaderboard.youRank" = "Sen #%lld";
+"leaderboard.levelShort" = "Sv %lld";
+
+/* MARK: - Bildirim ekstralari */
+"notifications.markRead" = "Okundu isaretle";
+"notifications.section.today" = "Bugun";
+"notifications.section.yesterday" = "Dun";
+"notifications.section.thisWeek" = "Bu hafta";
+
 /* MARK: - Profil karti */
 "profileCard.plays" = "Oyunlari";
 "profileCard.mains" = "Ana karakter";

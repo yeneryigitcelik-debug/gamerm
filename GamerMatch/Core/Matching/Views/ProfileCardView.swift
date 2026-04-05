@@ -153,7 +153,7 @@ struct ProfileCardView: View {
                             }
                         }
 
-                    Text("Cevrimici")
+                    Text("profileCard.online")
                         .font(.caption2.weight(.semibold))
                         .foregroundColor(.green)
                 }
@@ -238,7 +238,7 @@ struct ProfileCardView: View {
                     .font(.caption2)
                     .foregroundColor(.gmYellow)
 
-                Text("Lvl \(user.level)")
+                Text(String(format: String(localized: "profileCard.level"), user.level))
                     .font(.caption.weight(.bold))
                     .foregroundColor(.gmYellow)
             }
@@ -303,7 +303,7 @@ struct ProfileCardView: View {
                 .font(.caption.weight(.heavy))
                 .foregroundColor(compatibilityColor)
 
-            Text("Match")
+            Text("profileCard.match")
                 .font(.caption2.weight(.medium))
                 .foregroundColor(.gmTextSecondary)
 
@@ -478,7 +478,7 @@ struct ProfileDetailSheet: View {
                     Text("\(Int(compatibilityScore))%")
                         .font(.title3.weight(.heavy))
                         .foregroundColor(compatibilityColor)
-                    Text("Uyum")
+                    Text("profileCard.compatibility")
                         .font(.caption2)
                         .foregroundColor(.gmTextTertiary)
                 }
@@ -489,7 +489,7 @@ struct ProfileDetailSheet: View {
                 .foregroundColor(.gmPurple)
 
             HStack(spacing: 8) {
-                Label("Lvl \(user.level)", systemImage: "star.fill")
+                Label(String(format: String(localized: "profileCard.level"), user.level), systemImage: "star.fill")
                     .font(.caption.weight(.bold))
                     .foregroundColor(.gmYellow)
 
@@ -514,7 +514,7 @@ struct ProfileDetailSheet: View {
 
     private var bioSection: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Text("Hakkinda")
+            Text("profileCard.about")
                 .font(.headline.weight(.bold))
                 .foregroundColor(.white)
 
@@ -527,14 +527,14 @@ struct ProfileDetailSheet: View {
 
     private var gamerInfoSection: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Oyuncu Bilgileri")
+            Text("profileCard.gamerInfo")
                 .font(.headline.weight(.bold))
                 .foregroundColor(.white)
 
             // Platformlar
             detailRow(
                 icon: "desktopcomputer",
-                title: "Platformlar",
+                title: String(localized: "profileCard.platforms"),
                 value: user.gamerProfile.platforms
                     .map { $0.displayName }
                     .joined(separator: ", ")
@@ -543,14 +543,14 @@ struct ProfileDetailSheet: View {
             // Oyun zamani
             detailRow(
                 icon: user.gamerProfile.playSchedule.preferredTimeSlot.iconName,
-                title: "Oyun Zamani",
+                title: String(localized: "profileCard.playTime"),
                 value: user.gamerProfile.playSchedule.preferredTimeSlot.displayName
             )
 
             // Haftalik saat
             detailRow(
                 icon: "clock.fill",
-                title: "Haftalik",
+                title: String(localized: "profileCard.weekly"),
                 value: user.gamerProfile.weeklyPlayHours.displayString
             )
 
@@ -558,7 +558,7 @@ struct ProfileDetailSheet: View {
             if !user.gamerProfile.lookingFor.isEmpty {
                 detailRow(
                     icon: "magnifyingglass",
-                    title: "Aranan",
+                    title: String(localized: "profileCard.lookingFor"),
                     value: user.gamerProfile.lookingFor
                         .map { $0.displayName }
                         .joined(separator: ", ")
@@ -589,7 +589,7 @@ struct ProfileDetailSheet: View {
 
     private var favoriteGamesSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Favori Oyunlar")
+            Text("profileCard.favoriteGames")
                 .font(.headline.weight(.bold))
                 .foregroundColor(.white)
 
@@ -624,7 +624,7 @@ struct ProfileDetailSheet: View {
 
     private var traitsSection: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text("Kisilik")
+            Text("profileCard.personality")
                 .font(.headline.weight(.bold))
                 .foregroundColor(.white)
 
